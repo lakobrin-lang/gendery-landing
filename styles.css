@@ -1,0 +1,143 @@
+/* ---------- Шрифты (локальные копии из системы) ---------- */
+@font-face{font-family:'Exo Soft';src:url(fonts/ExoSoft-Medium.ttf) format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Exo Soft';src:url(fonts/ExoSoft-SemiBold.ttf) format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Exo Soft';src:url(fonts/ExoSoft-Bold.ttf) format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Regular.ttf) format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Medium.ttf) format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-SemiBold.ttf) format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Bold.ttf) format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-ExtraBold.ttf) format('truetype');font-weight:800;font-display:block}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ff8500;overflow-x:hidden}
+body{font-family:Montserrat,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+html.is-loading #page{visibility:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
+
+/* Макет 1920px масштабируется под ширину окна */
+#scaler{position:relative;width:100%;overflow:hidden}
+#page{position:absolute;left:0;top:0;width:1920px;height:8272px;transform-origin:0 0;background:#ff8500}
+.sec{position:absolute;left:0;width:1920px;overflow:hidden}
+#hero{background:#717171}
+.a{position:absolute}
+.flexc{display:flex;align-items:center;justify-content:center}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.fill{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.exo-b{font-family:'Exo Soft';font-weight:700;line-height:normal;white-space:nowrap}
+.cap{text-transform:capitalize}
+
+/* «Рукописное» появление: мягкая маска-шторка слева направо */
+.w{-webkit-mask-image:linear-gradient(90deg,#000 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 46%,transparent 54%);
+   -webkit-mask-size:220% 100%;mask-size:220% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+   -webkit-mask-position:100% 0;mask-position:100% 0}
+.no-anim .w{-webkit-mask-image:none;mask-image:none}
+
+/* ---------- Блок 1 ---------- */
+.hero-bg-layer{position:absolute;inset:0}
+.intro-white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#ht{--tc:#fff;transform-origin:50% 50%;z-index:5}
+.ln{position:absolute;inset:0;background:var(--tc);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.menu{display:flex;gap:20.61px;font:500 17.52px/normal Montserrat;white-space:nowrap}
+.menu a{transition:opacity .25s}
+.menu a:hover{opacity:.7}
+.btn-glass{display:flex;align-items:center;justify-content:center;border-radius:22px;
+  background-image:linear-gradient(0.09deg,rgba(255,255,255,.4) 5.92%,rgba(255,255,255,.284) 85.38%);
+  box-shadow:0 .837px 14.731px .837px #d06c157d;font:700 41.01px/normal Montserrat;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.btn-glass:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 28px 2px #d06c15a0}
+.dates{font:500 24.03px/normal Montserrat;text-align:center}
+.levitate{will-change:transform}
+.one-heart{position:relative;overflow:hidden;flex:none}
+.one-heart img{position:absolute;height:128.73%;left:-0.16%;top:0;width:164.56%;max-width:none}
+.burst-heart{position:absolute;width:44px;height:42px;overflow:hidden;will-change:transform,opacity}
+.burst-heart img{position:absolute;height:128.73%;left:-0.16%;top:0;width:164.56%;max-width:none}
+
+/* ---------- Блок 2 ---------- */
+.card-step{width:450.93px;height:244.39px;border-radius:17.79px;
+  background-image:linear-gradient(167.27deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%),linear-gradient(.27deg,rgba(255,255,255,.4) 5.92%,rgba(255,255,255,.284) 85.38%)}
+.step-num{width:87.16px;font:700 61.47px/normal Montserrat;color:#5f23a0;text-align:center}
+.step-title{font:800 37.36px/39.4px Montserrat;color:#632b85;letter-spacing:-.37px}
+.step-text{font:600 21.24px/normal Montserrat;color:#632b85}
+.h-heart{will-change:transform}
+
+/* ---------- Блок 3 ---------- */
+#prize-wrap{will-change:transform,opacity,filter}
+#prize-comp{object-fit:contain}
+
+/* ---------- Блоки 4–5 ---------- */
+.ell img{position:absolute;width:auto;height:auto;max-width:none}
+.prize-card-t{font:700 37.73px/36px Montserrat}
+.footnote{font:500 17.73px/normal Montserrat;text-transform:lowercase;opacity:.7}
+.box-card{width:784.5px;height:262.77px;background:url(assets/v3-boxes-union.svg) no-repeat;background-size:1586.834px 552.051px}
+/* бирка обрезается по форме своей плашки (маска из макета) */
+.tag-clip{width:453.33px;height:255.29px;-webkit-mask:url(assets/v3-tag-mask.svg) 0 0/100% 100% no-repeat;mask:url(assets/v3-tag-mask.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+.tag{left:10.38px;top:4.14px;width:485.71px;height:244.54px;transform-origin:88% 42%;will-change:transform}
+.tag-in{position:relative;flex:none;width:481.87px;height:236.61px;transform:rotate(.95deg)}
+.tag-in img{object-fit:cover}
+.box-clip{overflow:hidden;border-radius:23px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.box-img{overflow:hidden}
+.box-img img{position:absolute;top:-56.26%;height:189.86%;max-width:none}
+
+/* ---------- Блок 6 ---------- */
+.phone-check{display:flex;align-items:center;justify-content:space-between;padding:0 18.15px 0 25.92px;background:#ffffff57;border-radius:15.55px}
+.phone-check input{flex:1;font:500 25.92px/1.2 Montserrat;color:#fff}
+.phone-check input::placeholder{color:#ffffffb3}
+.phone-check button{width:279.11px;padding:8.64px 17.28px;background:#fff;border-radius:15.55px;font:700 29.38px/1.2 Montserrat;color:#632b85;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.phone-check button:hover{transform:scale(1.03)}
+.waves{display:flex;gap:13.83px}
+.wave{width:185.78px;height:47.53px;padding:0;border-radius:25.92px;background:#ffffff57;font:500 20.74px/normal Montserrat;text-align:center;cursor:pointer;transition:background .35s,font-weight .35s}
+.wave.active{background:#632b85;font-weight:700}
+.main-prize-row{display:flex;align-items:center;justify-content:center;background:#ffffff57;border-radius:15.55px;font:700 35.44px/normal Montserrat;cursor:pointer}
+.winners-list{display:flex;flex-direction:column;gap:34.57px;padding:27.78px;border-radius:15.55px;background:#ff850038}
+.winners-list .row{display:flex;gap:103.69px;font-size:34.57px;line-height:1.1;white-space:nowrap}
+.winners-list b{font-weight:700}
+.winners-list span{font-weight:500}
+
+/* ---------- Блок 7. FAQ: при наведении плашка становится активной ---------- */
+.faq{display:flex;flex-direction:column;gap:19.76px}
+.faq-item{position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:29.79px 39.72px;border-radius:29.79px;cursor:pointer;outline:none;
+  background-image:linear-gradient(.05deg,rgba(255,255,255,.16) 5.92%,rgba(255,255,255,.114) 85.38%),linear-gradient(177.64deg,rgba(255,190,107,.546) 14.36%,rgba(255,198,120,.432) 42.99%,rgba(255,212,124,.558) 86.98%)}
+.faq-fill{position:absolute;inset:0;border-radius:30px;background:#fff;clip-path:inset(0 100% 0 0 round 30px);
+  transition:clip-path .7s cubic-bezier(.65,0,.35,1)}
+.faq-body{position:relative;flex:1;padding-top:24.66px;transition:padding .6s cubic-bezier(.22,1,.36,1)}
+.faq-body .q{font:700 39.72px/1.2 Montserrat;color:#fff;white-space:nowrap;transition:color .5s ease .1s}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+.ans>div{overflow:hidden}
+.ans p{padding-top:29.79px;width:1210.49px;font:500 23.83px/1.1 Montserrat;color:#632b85;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.faq-icon{position:relative;flex:none;width:97.32px;height:97.32px;border-radius:50%;background:#fff;transition:background .5s ease .05s}
+.faq-icon svg{position:absolute;inset:0;width:97.32px;height:97.32px;fill:#ff8200;transform:rotate(-90deg);transition:transform .7s cubic-bezier(.34,1.56,.64,1),fill .5s ease}
+.faq-item:hover .faq-fill,.faq-item:focus-visible .faq-fill{clip-path:inset(0 0 0 0 round 30px)}
+.faq-item:hover .faq-body,.faq-item:focus-visible .faq-body{padding-top:0}
+.faq-item:hover .q,.faq-item:focus-visible .q{color:#5f23a0}
+.faq-item:hover .ans,.faq-item:focus-visible .ans{grid-template-rows:1fr}
+.faq-item:hover .ans p,.faq-item:focus-visible .ans p{opacity:1;transform:none;transition-delay:.15s}
+.faq-item:hover .faq-icon,.faq-item:focus-visible .faq-icon{background:#5f23a0}
+.faq-item:hover .faq-icon svg,.faq-item:focus-visible .faq-icon svg{transform:rotate(0deg);fill:#fff}
+
+/* ---------- Блок 8 ---------- */
+.flogo{-webkit-mask-image:url(assets/v3-flogo-mask.svg);mask-image:url(assets/v3-flogo-mask.svg);
+  -webkit-mask-size:196.296px 69.75px;mask-size:196.296px 69.75px;-webkit-mask-position:-7.428px -8.456px;mask-position:-7.428px -8.456px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.legal{font:400 12px/1.5 Montserrat;letter-spacing:.24px;text-align:justify}
+.legal a{text-decoration:underline}
+.rules-btn{display:flex;justify-content:center;padding:20px 30px;background-image:linear-gradient(174.7deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%);border-radius:20px;font:700 30px/1.3 Montserrat;text-transform:uppercase;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.rules-btn:hover{transform:scale(1.03)}
+.socials{display:flex;flex-direction:column;gap:40px}
+.socials p{font:500 30px/1 Montserrat}
+.socials .icons{display:flex;gap:22.44px}
+.socials .icons a{position:relative;width:70.67px;height:57.21px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.socials .icons a:hover{transform:translateY(-4px)}
+.socials .icons img{width:100%;height:100%;display:block}
+.socials .allo{border-radius:11.22px;background-image:linear-gradient(161.35deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%)}
+.socials .allo img{position:absolute;left:22.4px;top:15.67px;width:26.71px;height:26.71px}
+.qr-text{font:600 17px/1.2 Montserrat;text-align:center}
+.age{font:600 20.9px/1.2 Montserrat;color:#5f23a0;text-align:center}
+.stores{display:flex;flex-direction:column;gap:19.06px}
+.store{position:relative;display:block;width:193.53px;height:60.21px;border-radius:14.42px;overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.store:hover{transform:scale(1.04)}
+.store img{position:absolute;max-width:none}
+
+#footer-card{will-change:transform,opacity}
+
+/* лёгкий свет по краю плашки при наведении */
+.lit-able{transition:filter .45s ease}
+.lit-able.lit{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(255,236,190,.95)) drop-shadow(0 0 34px rgba(255,214,140,.6))}
