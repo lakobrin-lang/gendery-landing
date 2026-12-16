@@ -39,8 +39,10 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 #ht{--tc:#fff;transform-origin:50% 50%;z-index:5}
 .ln{position:absolute;inset:0;background:var(--tc);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .menu{display:flex;gap:20.61px;font:500 17.52px/normal Montserrat;white-space:nowrap}
-.menu a{transition:opacity .25s}
-.menu a:hover{opacity:.7}
+.menu a{position:relative;transition:color .2s}
+.menu a::after{content:attr(data-t);position:absolute;left:50%;top:0;transform:translateX(-50%);font-weight:700;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.menu a:hover{color:transparent}
+.menu a:hover::after{opacity:1}
 .btn-glass{display:flex;align-items:center;justify-content:center;border-radius:22px;
   background-image:linear-gradient(0.09deg,rgba(255,255,255,.4) 5.92%,rgba(255,255,255,.284) 85.38%);
   box-shadow:0 .837px 14.731px .837px #d06c157d;font:700 41.01px/normal Montserrat;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
@@ -130,7 +132,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .socials .allo{border-radius:11.22px;background-image:linear-gradient(161.35deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%)}
 .socials .allo img{position:absolute;left:22.4px;top:15.67px;width:26.71px;height:26.71px}
 .qr-text{font:600 17px/1.2 Montserrat;text-align:center}
-.age{font:600 20.9px/1.2 Montserrat;color:#5f23a0;text-align:center}
+.age{display:flex;align-items:center;justify-content:center;font:600 20.9px/1 Montserrat;color:#5f23a0;text-align:center}
 .stores{display:flex;flex-direction:column;gap:19.06px}
 .store{position:relative;display:block;width:193.53px;height:60.21px;border-radius:14.42px;overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .store:hover{transform:scale(1.04)}
@@ -141,3 +143,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 /* лёгкий свет по краю плашки при наведении */
 .lit-able{transition:filter .45s ease}
 .lit-able.lit{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(255,236,190,.95)) drop-shadow(0 0 34px rgba(255,214,140,.6))}
+
+/* белая кнопка первого экрана */
+.btn-glass.btn-white{background:#fff;color:#632b85;font:700 41.01px/normal Montserrat;box-shadow:0 .837px 14.731px .837px #d06c157d}
+.dates b{font-weight:700}
