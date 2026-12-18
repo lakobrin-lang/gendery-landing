@@ -55,7 +55,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .burst-heart img{position:absolute;height:128.73%;left:-0.16%;top:0;width:164.56%;max-width:none}
 
 /* ---------- Блок 2 ---------- */
-.card-step{width:450.93px;height:244.39px;border-radius:17.79px;background:#fff9f08c}
+.card-step{width:451px;height:313px;border-radius:17.79px;background:#fff9f08c}
 .step-num{width:87.16px;font:700 61.47px/normal Montserrat;color:#5f23a0;text-align:center}
 .step-title{font:800 37.36px/39.4px Montserrat;color:#632b85;letter-spacing:-.37px}
 .step-text{font:600 21.24px/normal Montserrat;color:#632b85}
