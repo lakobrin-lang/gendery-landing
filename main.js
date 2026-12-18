@@ -29,6 +29,85 @@
     document.querySelectorAll('.wave').forEach(x => x.classList.toggle('active', x === b));
   }));
 
+  /* ---------- Блок 5: карусель подарочных наборов ---------- */
+  // места из макета (центр места, масштаб, прозрачность, размытие, слой)
+  const SLOT = {
+    L: { cx: 418, cy: 602.8, s: 0.6775, o: 0.7, b: 10, z: 1, glow: 0 },
+    C: { cx: 878.7, cy: 546.6, s: 1.5723, o: 1, b: 0, z: 4, glow: 1 },
+    R: { cx: 1490.9, cy: 602.6, s: 0.6775, o: 0.7, b: 10, z: 1, glow: 0 },
+    B: { cx: 878.7, cy: 600, s: 0.42, o: 0, b: 16, z: 0, glow: 0 }   // скрытое место позади центра
+  };
+  const ORDER = ['C', 'R', 'B', 'L'];
+  const gifts = [...document.querySelectorAll('#gc .gift')];
+  let cur = 1;                       // по центру «для папы», как в макете
+  const slotOf = i => SLOT[ORDER[(i - cur + gifts.length) % gifts.length]];
+  const giftState = (el, sl) => ({
+    x: sl.cx - el.offsetWidth / 2, y: sl.cy - el.offsetHeight / 2, scale: sl.s, opacity: sl.o,
+    filter: `blur(${sl.b}px) brightness(${1 + sl.glow * 0.06}) drop-shadow(0px 0px ${4 + sl.glow * 30}px rgba(255,236,170,${sl.glow * 0.8}))`
+  });
+  function placeGifts() {
+    gifts.forEach((el, i) => {
+      const sl = slotOf(i), st = giftState(el, sl);
+      el.style.zIndex = sl.z;
+      el.style.cursor = sl === SLOT.L || sl === SLOT.R ? 'pointer' : '';
+      el.style.pointerEvents = sl.o ? 'auto' : 'none';
+      if (window.gsap) gsap.set(el, st);
+      else Object.assign(el.style, { transform: `translate(${st.x}px,${st.y}px) scale(${st.scale})`, opacity: st.opacity, filter: st.filter });
+    });
+    const glow = document.getElementById('gc-glow'); if (glow) glow.style.zIndex = 2;
+  }
+  placeGifts();
+
+  // центральный подарок слегка левитирует и покачивается вправо-влево
+  function swayOn(el) {
+    const inn = el.firstElementChild;
+    gsap.killTweensOf(inn);
+    gsap.to(inn, { keyframes: { x: [0, 12, 0, -12, 0], rotation: [0, 1.6, 0, -1.6, 0], easeEach: 'sine.inOut' }, duration: 5.2, ease: 'none', repeat: -1 });
+    gsap.to(inn, { y: -14, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
+  function swayOff(el) {
+    const inn = el.firstElementChild;
+    gsap.killTweensOf(inn);
+    gsap.to(inn, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: 'power2.out' });
+  }
+  let gcBusy = false;
+  function go(dir) {
+    if (gcBusy) return;
+    const prev = gifts[cur];
+    cur = (cur + dir + gifts.length) % gifts.length;
+    if (!window.gsap || root.classList.contains('no-anim')) { placeGifts(); return; }
+    gcBusy = true;
+    swayOff(prev);
+    gifts.forEach((el, i) => {
+      const sl = slotOf(i), st = giftState(el, sl);
+      el.style.cursor = sl === SLOT.L || sl === SLOT.R ? 'pointer' : '';
+      el.style.pointerEvents = sl.o ? 'auto' : 'none';
+      if (sl === SLOT.C) el.style.zIndex = 5;                      // новый центр сразу наверх
+      else if (el === prev) gsap.delayedCall(0.3, () => { el.style.zIndex = sl.z; });
+      else el.style.zIndex = Math.min(el.style.zIndex || 1, 1);
+      gsap.to(el, { ...st, duration: 0.85, ease: 'power3.inOut', overwrite: 'auto',
+        onComplete: sl === SLOT.C ? () => { el.style.zIndex = sl.z; gcBusy = false; swayOn(el); } : null });
+    });
+    // свечение за центром мягко «вспыхивает» при смене набора
+    gsap.fromTo('#gc-glow', { scale: 0.92, opacity: 0.55 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power2.out', overwrite: 'auto' });
+  }
+  const prevBtn = document.getElementById('gc-prev'), nextBtn = document.getElementById('gc-next');
+  if (prevBtn) prevBtn.addEventListener('click', () => go(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => go(1));
+  gifts.forEach((el, i) => el.addEventListener('click', () => {
+    const sl = slotOf(i); if (sl === SLOT.R) go(1); else if (sl === SLOT.L) go(-1);
+  }));
+  // свайп на телефоне
+  const s5el = document.getElementById('boxes');
+  if (s5el) {
+    let tx = null;
+    s5el.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    s5el.addEventListener('touchend', e => {
+      if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   /* ---------- запуск после загрузки шрифтов и картинок первого экрана ---------- */
   const heroImgs = [...document.querySelectorAll('#hero img')].map(img =>
     img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; }));
@@ -123,6 +202,9 @@
     gsap.set(ht, { x: dx, y: dy, scale: 1.12, '--tc': '#ff8500' });
     gsap.set('#strawberry', { opacity: 0, scale: 0.82, x: 60, filter: 'blur(18px)' });
     gsap.set('.hero-ui', SOFT_FROM);
+    // элементы KV первого экрана появляются вместе с фоном
+    const kvHero = gsap.utils.toArray('.kv[data-hero]').map(el => el.firstElementChild);
+    gsap.set(kvHero, { opacity: 0, scale: 0.7 });
 
     // постоянные сердечки стартуют из центра клубники
     const hearts = gsap.utils.toArray('.hero-heart');
@@ -150,6 +232,7 @@
       // сердечки легко разлетаются от клубники
       .add(burst, 'reveal+=0.55')
       .to(hearts, { x: 0, y: 0, scale: 1, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.06 }, 'reveal+=0.55')
+      .to(kvHero, { opacity: 1, scale: 1, duration: 1.4, ease: 'power3.out', stagger: 0.15 }, 'reveal+=0.6')
       .add(levitate, 'reveal+=1.9');
   }
 
@@ -213,11 +296,36 @@
       .fromTo(s4.querySelectorAll('.footnote'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6');
     playOnEnter(s4, t4);
 
-    // 5. Боксы для любимых
+    // 5. Собери подарочный набор: наборы выплывают из расфокуса на свои места, центр начинает парить
     const s5 = document.getElementById('boxes');
-    const t5 = gsap.timeline().add(headingTl(s5)).add(cardsTl(s5, 4), '-=0.3')
-      .fromTo(s5.querySelectorAll('.reveal'), SOFT_FROM, SOFT_TO, '-=0.5');
+    placeGifts();
+    const t5 = gsap.timeline().add(headingTl(s5))
+      .fromTo('#gc-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, '-=0.4')
+      .from(gifts, { y: '+=90', opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, '<0.1')
+      .fromTo(s5.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6')
+      .add(() => swayOn(gifts[cur]));
     playOnEnter(s5, t5);
+
+    // Элементы с других KV: парят и двигаются с параллаксом (передние быстрее, задние медленнее)
+    // Положение из макета — точка покоя: элемент стоит ровно там, где в Figma, когда он по центру экрана
+    // (элементы первого экрана — при открытии страницы), дальше уезжает быстрее страницы.
+    const kvs = gsap.utils.toArray('.kv').map((el, i) => {
+      gsap.to(el.firstElementChild, { y: gsap.utils.random(-22, -12), x: gsap.utils.random(-8, 8), rotation: gsap.utils.random(-5, 5),
+        duration: gsap.utils.random(2.6, 3.8), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 4) * 0.4 });
+      return { sp: parseFloat(el.dataset.sp) || 0, cy: parseFloat(el.dataset.cy) || 0, hero: el.hasAttribute('data-hero'),
+               set: gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3.out' }) };
+    });
+    const KV_MAX = 260;   // предельный сдвиг, px макета
+    function kvParallax() {
+      const vh = window.innerHeight / s, top = window.scrollY / s;
+      kvs.forEach(k => {
+        const rest = Math.max(0, k.cy - vh / 2);
+        k.set(gsap.utils.clamp(-KV_MAX, KV_MAX, k.sp * (top - rest)));
+      });
+    }
+    window.addEventListener('scroll', kvParallax, { passive: true });
+    window.addEventListener('resize', kvParallax);
+    kvParallax();
 
     // 6. Победители
     const s6 = document.getElementById('winners');

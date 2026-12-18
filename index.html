@@ -15,6 +15,8 @@
   <div class="hero-bg-layer">
     <div class="a" style="left:380.14px;top:-42.27px;width:1586.72px;height:1310.73px"><img class="cover" src="assets/hero-bg.png" alt=""></div>
     <div class="a" style="left:-23.2px;top:-54.93px;width:430.6px;height:1240.77px;background:#ff8500;filter:blur(11.5px)"></div>
+    <!-- мягкий переход в оранжевый у нижнего края, чтобы не было полосы на стыке с «Условиями» -->
+    <div class="a" style="left:0;top:960px;width:1920px;height:120px;background:linear-gradient(180deg,rgba(255,133,0,0) 0%,#ff8500 100%);pointer-events:none"></div>
   </div>
   <div class="intro-white"></div>
 
@@ -50,8 +52,8 @@
   </nav>
 
   <!-- кнопка + даты -->
-  <a class="a btn-glass btn-white hero-ui" href="#rules" style="left:211.63px;top:739.11px;width:620.06px;height:84.76px"><span>Участвовать</span></a>
-  <p class="a hero-ui dates" style="left:293.91px;top:844.18px;width:434px">с <b>25 января 2027</b> по <b>21 марта 2027</b></p>
+  <p class="a hero-ui dates" style="left:293.91px;top:725.96px;width:434px">с <b>25 января 2027</b> по <b>21 марта 2027</b></p>
+  <a class="a btn-glass btn-white hero-ui" href="#rules" style="left:211.63px;top:766.63px;width:620.06px;height:84.76px"><span>Участвовать</span></a>
 
   <!-- название акции (4 строки-картинки) -->
   <div class="a" id="ht" style="left:222.45px;top:288.43px;width:615.35px;height:375.7px">
@@ -64,12 +66,7 @@
 
 <!-- ============ БЛОК 2. УСЛОВИЯ АКЦИИ ============ -->
 <section class="sec" id="rules" style="top:1080px;height:800px">
-  <p class="a w h-word exo-b cap" style="left:589.56px;top:60.03px;width:360px;font-size:90.43px;text-align:center">Условия</p>
-  <div class="a w h-script" style="left:988.59px;top:95px;width:336.78px;height:90.52px">
-    <img class="a" src="assets/akcii-2.svg" alt="" style="left:0;top:1.15px;width:68.71px;height:49.41px">
-    <img class="a" src="assets/akcii-1.svg" alt="" style="left:59.53px;top:0;width:123.51px;height:90.52px">
-    <img class="a" src="assets/akcii-3.svg" alt="" style="left:186px;top:1.42px;width:150.78px;height:50.66px">
-  </div>
+  <p class="a w h-word exo-b" style="left:635.25px;top:5.08px;width:648px;font-size:90.43px;text-align:center">Условия акции</p>
   <!-- декоративные сердечки -->
   <div class="a flexc h-heart" style="left:223.51px;top:55.59px;width:140.08px;height:118.99px">
     <div style="transform:rotate(164.61deg) scaleY(-1);width:120.44px;height:90.27px;position:relative;flex:none"><img class="cover" src="assets/v3-hearts.png" alt=""></div>
@@ -87,8 +84,8 @@
   <p class="a step-num" data-cc="1" style="left:192.38px;top:234.33px">1</p>
   <p class="a step-title" data-cc="1" style="left:206.32px;top:325.36px;width:252.82px">Активируй купон</p>
   <p class="a step-text" data-cc="1" style="left:206.32px;top:410.98px;width:287.99px">в мобильном приложении «Дикси: <span style="letter-spacing:-.21px">Клуб Друзей и Доставка»</span></p>
-  <div class="a flexc" data-f="1" style="left:490px;top:323.39px;width:164.33px;height:260.82px">
-    <div style="transform:rotate(7.38deg);width:133.9px;height:245.67px;position:relative;flex:none"><img class="cover" src="assets/phone.png" alt="Приложение Дикси: Клуб Друзей"></div>
+  <div class="a" data-f="1" style="left:493.4px;top:325.9px;width:157px;height:256px">
+    <img class="fill" src="assets/v5/step-phone.png" alt="Приложение Дикси: Клуб Друзей">
   </div>
 
   <!-- карточка 2 -->
@@ -97,8 +94,8 @@
   <p class="a step-num" data-cc="2" style="left:736.68px;top:228.39px">2</p>
   <p class="a step-title" data-cc="2" style="left:756.65px;top:325.36px;width:344.47px">Совершай покупку</p>
   <p class="a step-text" data-cc="2" style="left:756.65px;top:414.7px;width:369.99px">от 1000 рублей<br>с Картой Клуба</p>
-  <div class="a" data-f="2" style="left:881.18px;top:271.75px;width:376.9px;height:359.05px">
-    <img class="fill" src="assets/v3-basket-group.png" alt="Корзина">
+  <div class="a" data-f="2" style="left:927.5px;top:328.5px;width:268px;height:237.5px">
+    <img class="fill" src="assets/v5/step-basket.png" alt="Корзина с продуктами">
   </div>
 
   <!-- карточка 3 -->
@@ -107,9 +104,11 @@
   <p class="a step-num" data-cc="3" style="left:1276.91px;top:234.62px">3</p>
   <p class="a step-title" data-cc="3" style="left:1294.17px;top:331.59px;width:473.16px;letter-spacing:-.75px">Участвуй<br>в розыгрыше</p>
   <p class="a step-text" data-cc="3" style="left:1294.17px;top:423.79px;width:369.99px">призов от Дикси</p>
-  <div class="a flexc" data-f="3" style="left:1517.04px;top:320.69px;width:262.91px;height:278.09px">
-    <div style="transform:rotate(10.45deg);width:222.79px;height:241.7px;position:relative;overflow:hidden;flex:none"><img src="assets/gift.png" alt="Подарок" style="position:absolute;height:127.75%;left:-30.92%;top:-27.75%;width:130.95%;max-width:none"></div>
+  <div class="a" data-f="3" style="left:1545.1px;top:347.7px;width:217px;height:236px">
+    <img class="fill" src="assets/v5/step-gift.png" alt="Подарок">
   </div>
+  <!-- элемент KV внутри блока: обрезается по его краю, как в макете -->
+  <div class="kv" data-sp="-0.22" data-cy="1185.7" style="left:1720.4px;top:-4.3px;width:300px;height:220px"><div class="kv-in"><img src="assets/v5/kv-grapefruit.png" alt="" style="transform:matrix(-0.9893,0.1456,0.1456,0.9893,0,0)"></div></div>
 </section>
 
 <!-- ============ БЛОК 3. ГЛАВНЫЙ ПРИЗ ============ -->
@@ -146,12 +145,13 @@
     <img id="prize-comp" class="fill" src="assets/v3-prize.png" alt="Чемодан, самолёт, фотоаппарат и сертификат на 200 000 рублей">
   </div>
   <p class="a footnote prize-txt" style="left:160.28px;top:980.47px;width:702.19px;font-family:'Exo Soft';font-weight:600;font-size:18px;opacity:.6;white-space:nowrap">*представленные призы могут отличаться от действительности</p>
+  <!-- элемент KV внутри блока: обрезается по его краю, как в макете -->
+  <div class="kv" data-sp="-0.3" data-cy="1970.7" style="left:-271.85px;top:-173.35px;width:334.5px;height:528.1px"><div class="kv-in"><img src="assets/v5/kv-strawberry-ring.png" alt="" style="transform:matrix(-0.5615,0.8275,-0.8275,-0.5615,0,0);filter:blur(4px) drop-shadow(0 22px 17px rgba(140,51,0,.28))"></div></div>
 </section>
 
 <!-- ============ БЛОК 4. ЕЖЕНЕДЕЛЬНЫЕ ПРИЗЫ ============ -->
 <section class="sec" id="weekly" style="top:2960px;height:1080px">
-  <img class="a w h-script" src="assets/ezhened.svg" alt="Еженедельные" style="left:456.43px;top:79.28px;width:681px;height:140px">
-  <p class="a w h-word exo-b" style="left:1157.14px;top:96.51px;width:296px;font-size:95.64px;text-align:center">призы</p>
+  <p class="a w h-word exo-b" style="left:476.25px;top:124.28px;width:966px;font-size:90.43px;text-align:center">Еженедельные призы</p>
   <div class="a h-heart" style="left:1533.12px;top:96.14px;width:170.25px;height:127.6px"><img class="cover" src="assets/v3-hearts.png" alt=""></div>
   <div class="a flexc h-heart" style="left:292.46px;top:68.62px;width:83.88px;height:85.9px">
     <div class="one-heart" style="transform:rotate(-73.99deg);width:70.09px;height:67.15px"><img src="assets/v3-hearts.png" alt=""></div>
@@ -162,33 +162,31 @@
 
   <!-- 1: дом -->
   <img class="a" data-c="1" src="assets/v2-card-union.svg" alt="" style="left:160.93px;top:301.64px;width:377px;height:636px">
-  <div class="a ell" data-cc="1" style="left:180.85px;top:694.41px;width:343.51px;height:248.13px"><img src="assets/ell109.svg" alt="" style="inset:-38.57% -27.86%"></div>
-  <div class="a" data-f="1" style="left:159.74px;top:499.66px;width:378.26px;height:436.98px;border-radius:20px;overflow:hidden">
-    <img class="fill" src="assets/v4-pillow.png" alt="Подушка" style="object-fit:cover;object-position:bottom">
+  <div class="a" data-f="1" style="left:160.5px;top:480px;width:377px;height:458px;border-radius:20px;overflow:hidden">
+    <img class="a" src="assets/v5/prize-lamp.png" alt="Торшер" style="left:20px;top:18.5px;width:357px;height:439.5px">
   </div>
   <p class="a prize-card-t" data-cc="1" style="left:198.01px;top:335.64px;width:275px">Сертификат в магазин для дома</p>
 
   <!-- 2: косметика -->
   <img class="a" data-c="2" src="assets/v2-card-union.svg" alt="" style="left:564.05px;top:301.64px;width:377px;height:636px">
-  <div class="a ell" data-cc="2" style="left:575.83px;top:518.1px;width:343.51px;height:258.76px"><img src="assets/ell112.svg" alt="" style="inset:-36.98% -27.86%"></div>
-  <div class="a" data-f="2" style="left:567.87px;top:477.35px;width:371.27px;height:459.64px;border-radius:20px;overflow:hidden"><img class="fill" src="assets/v4-perfume.png" alt="Парфюм" style="border-radius:20px;object-fit:fill"></div>
+  <div class="a" data-f="2" style="left:567.9px;top:477.3px;width:376px;height:459px;border-radius:20px;overflow:hidden">
+    <img class="a" src="assets/v5/prize-perfume.png" alt="Парфюм" style="left:4.5px;top:5px;width:371.5px;height:454px">
+  </div>
   <p class="a prize-card-t" data-cc="2" style="left:596.56px;top:335.64px;width:275px">Сертификат в магазин косметики</p>
 
   <!-- 3: электроника -->
   <img class="a" data-c="3" src="assets/v2-card-union.svg" alt="" style="left:967.93px;top:301.64px;width:377px;height:636px">
   <div class="a ell" data-cc="3" style="left:984.88px;top:679.14px;width:358px;height:269.68px"><img src="assets/ell111.svg" alt="" style="inset:-35.49% -26.73%"></div>
-  <div class="a" data-f="3" style="left:969.51px;top:456.84px;width:375.49px;height:480.15px;border-radius:18px;overflow:hidden">
-    <img class="fill" src="assets/v4-headphones.png" alt="Наушники" style="object-fit:cover;object-position:bottom">
+  <div class="a" data-f="3" style="left:969.5px;top:457px;width:375px;height:480px;border-radius:18px;overflow:hidden">
+    <img class="a" src="assets/v5/prize-headphones.png" alt="Наушники" style="left:0;top:28.5px;width:375px;height:451.5px">
   </div>
   <p class="a prize-card-t" data-cc="3" style="left:1000px;top:322.64px;width:275px">Сертификат в магазин электроники</p>
 
   <!-- 4: маркетплейс -->
   <img class="a" data-c="4" src="assets/v2-card-union.svg" alt="" style="left:1372.06px;top:301.64px;width:377px;height:636px">
   <div class="a ell" data-cc="4" style="left:1396.2px;top:671.22px;width:343.51px;height:258.76px"><img src="assets/ell112.svg" alt="" style="inset:-36.98% -27.86%"></div>
-  <div class="a" data-f="4" style="left:1373.54px;top:473.35px;width:374.76px;height:463.64px;border-radius:18px;overflow:hidden">
-    <div class="a flexc" style="left:-49.08px;top:30.08px;width:614.02px;height:608.97px">
-      <div style="transform:rotate(-1.4deg);width:599.66px;height:594.48px;position:relative;flex:none"><img class="fill" src="assets/v4-card.png" alt="Подарочная карта"></div>
-    </div>
+  <div class="a" data-f="4" style="left:1373.5px;top:473.3px;width:374.8px;height:463.6px;border-radius:18px;overflow:hidden">
+    <img class="a" src="assets/v5/prize-card.png" alt="Подарочная карта" style="left:0;top:60.5px;width:375px;height:403.5px">
   </div>
   <p class="a prize-card-t" data-cc="4" style="left:1398.56px;top:322.64px;width:330.65px">Сертификат<br><span style="letter-spacing:-0.8px">на </span><span style="letter-spacing:-0.32px">маркетплейс</span></p>
 
@@ -196,54 +194,35 @@
   <p class="a footnote" style="left:164px;top:978.5px;width:812px">*представленные призы могут отличаться от действительности</p>
 </section>
 
-<!-- ============ БЛОК 5. БОКСЫ ДЛЯ ЛЮБИМЫХ ============ -->
+<!-- ============ БЛОК 5. СОБЕРИ ПОДАРОЧНЫЙ НАБОР (карусель) ============ -->
 <section class="sec" id="boxes" style="top:4040px;height:1080px">
-  <div class="a flexc prize-glow" style="left:181.98px;top:189.26px;width:1495.39px;height:740.64px">
-    <div style="transform:scaleX(-1);width:1495.39px;height:740.64px;position:relative;flex:none"><img src="assets/v3-boxes-ell.svg" alt="" style="position:absolute;left:-10.51%;top:-21.23%;width:121.02%;height:142.46%;max-width:none"></div>
-  </div>
-  <div class="a w h-script" style="left:442.82px;top:87.18px;width:372.85px;height:102.08px">
-    <img class="a" src="assets/v2-boksy-1.svg" alt="" style="left:0;top:21.66px;width:372.85px;height:80.42px">
-    <img class="a" src="assets/v2-boksy-2.svg" alt="" style="left:14.46px;top:0;width:156.97px;height:49.62px">
-  </div>
-  <p class="a w h-word exo-b" style="left:830.62px;top:96.51px;width:646px;font-size:95.64px;text-align:center">для любимых</p>
-  <div class="a flexc h-heart" style="left:1572.51px;top:53.57px;width:83.88px;height:85.9px">
+  <p class="a w h-word exo-b" style="left:334.5px;top:54px;width:1244px;font-size:95.64px;text-align:center">Собери подарочный набор</p>
+  <p class="a w h-word exo-b" style="left:710.5px;top:158.23px;width:492px;font-size:48.31px;text-align:center">в приложении Дикси</p>
+  <div class="a flexc h-heart" style="left:1602.57px;top:53.57px;width:83.88px;height:85.9px">
     <div class="one-heart" style="transform:rotate(-106.01deg) scaleY(-1);width:70.09px;height:67.15px"><img src="assets/v3-hearts.png" alt=""></div>
   </div>
-  <div class="a flexc h-heart" style="left:1720.29px;top:178.52px;width:54.97px;height:53.55px">
+  <div class="a flexc h-heart" style="left:1720.35px;top:178.52px;width:54.97px;height:53.55px">
     <div class="one-heart" style="transform:rotate(-166.48deg) scaleY(-1);width:45.95px;height:44.02px"><img src="assets/v3-hearts.png" alt=""></div>
   </div>
-  <div class="a h-heart" style="left:315.65px;top:67.44px;width:92.55px;height:69.36px"><img class="cover" src="assets/v3-hearts.png" alt="" style="transform:scaleX(-1)"></div>
+  <div class="a h-heart" style="left:222.5px;top:67.44px;width:92.55px;height:69.36px"><img class="cover" src="assets/v3-hearts.png" alt="" style="transform:scaleY(-1) rotate(180deg)"></div>
 
-  <div class="a box-card" data-c="1" style="left:161px;top:271.36px;background-position:0 0"></div>
-  <div class="a box-card" data-c="2" style="left:963.33px;top:271.36px;background-position:-802.33px 0"></div>
-  <div class="a box-card" data-c="3" style="left:161px;top:560.64px;background-position:0 -289.28px"></div>
-  <div class="a box-card" data-c="4" style="left:963.33px;top:560.64px;background-position:-802.33px -289.28px"></div>
-
-  <!-- коробки: обрезаются по правой части своей плашки -->
-  <div class="a box-clip" style="left:340.87px;top:271.36px;width:603.79px;height:261.95px">
-    <div class="a ell" data-cc="1" style="left:138.53px;top:15.66px;width:461.16px;height:354.53px"><img src="assets/v2-bg3.svg" alt="" style="inset:-26.99% -20.75%"></div>
-    <div class="a box-img" data-f="1" style="left:168.73px;top:3.24px;width:405.5px;height:425.16px"><img src="assets/v3-boxes.png" alt="Бокс для него" style="left:-352.98%;width:469.24%"></div>
-  </div>
-  <div class="a box-clip" style="left:1151.66px;top:271.36px;width:595.9px;height:261.95px">
-    <div class="a ell" data-cc="2" style="left:128.57px;top:73.27px;width:461.16px;height:296.92px"><img src="assets/v2-bg4.svg" alt="" style="inset:-32.23% -20.75%"></div>
-    <div class="a box-img" data-f="2" style="left:161.17px;top:3.24px;width:405.5px;height:425.16px"><img src="assets/v3-boxes.png" alt="Бокс для мамы" style="left:-239.84%;width:469.24%"></div>
-  </div>
-  <div class="a box-clip" style="left:340.87px;top:560.07px;width:604.36px;height:261.95px">
-    <div class="a ell" data-cc="3" style="left:143.53px;top:59.62px;width:461.16px;height:329.44px"><img src="assets/v2-bg1.svg" alt="" style="inset:-29.05% -20.75%"></div>
-    <div class="a box-img" data-f="3" style="left:169.62px;top:3.24px;width:405.5px;height:425.16px"><img src="assets/v3-boxes.png" alt="Бокс для нее" style="left:-126.84%;width:469.24%"></div>
-  </div>
-  <div class="a box-clip" style="left:1167.18px;top:561.47px;width:580.38px;height:261.95px">
-    <div class="a ell" data-cc="4" style="left:119.28px;top:39.45px;width:461.16px;height:349.6px"><img src="assets/v2-bg2.svg" alt="" style="inset:-27.37% -20.75%"></div>
-    <div class="a box-img" data-f="4" style="left:145.65px;top:3.23px;width:404.71px;height:425.16px"><img src="assets/v3-boxes.png" alt="Бокс для папы" style="left:-13.8%;width:470.14%"></div>
+  <!-- карусель: 4 набора, 3 видимых места (слева / центр / справа) + скрытое место позади -->
+  <div class="a" id="gc" style="left:0;top:0;width:1920px;height:1080px" aria-roledescription="карусель" aria-label="Подарочные наборы">
+    <div class="a" id="gc-glow" style="left:276.3px;top:110.8px;width:1483.5px;height:939.5px"><img class="fill" src="assets/v5/glow-ellipse105.svg" alt=""></div>
+    <div class="gift" data-name="для мамы" style="width:837px;height:492px"><div class="gift-in"><img src="assets/v5/gift-856.png" alt="Набор для мамы" style="left:51.5px;top:84.5px;width:742px;height:333px"></div></div>
+    <div class="gift" data-name="для папы" style="width:860px;height:508px"><div class="gift-in"><img src="assets/v5/gift-835.png" alt="Набор для папы" style="left:54.5px;top:90.5px;width:760px;height:340.5px"></div></div>
+    <div class="gift" data-name="для неё" style="width:857px;height:506px"><div class="gift-in"><img src="assets/v5/gift-842.png" alt="Набор для неё" style="left:54.5px;top:90px;width:757.5px;height:339.5px"></div></div>
+    <div class="gift" data-name="для него" style="width:837px;height:492px"><div class="gift-in"><img src="assets/v5/gift-849.png" alt="Набор для него" style="left:73.5px;top:88px;width:720px;height:329.5px"></div></div>
   </div>
 
-  <!-- бирки «для …»: слетают к коробке на шнурке -->
-  <div class="a tag-clip" style="left:182.58px;top:279.22px"><div class="a flexc tag" data-t="1"><div class="tag-in"><img class="fill" src="assets/v3-tag-him.png" alt="для него"></div></div></div>
-  <div class="a tag-clip" style="left:986.19px;top:279.22px"><div class="a flexc tag" data-t="2"><div class="tag-in"><img class="fill" src="assets/v3-tag-mom.png" alt="для мамы"></div></div></div>
-  <div class="a tag-clip" style="left:182.58px;top:563.4px"><div class="a flexc tag" data-t="3"><div class="tag-in"><img class="fill" src="assets/v3-tag-her.png" alt="для нее"></div></div></div>
-  <div class="a tag-clip" style="left:983.46px;top:568.18px"><div class="a flexc tag" data-t="4"><div class="tag-in"><img class="fill" src="assets/v3-tag-dad.png" alt="для папы"></div></div></div>
+  <button class="a gc-arr reveal" id="gc-prev" type="button" aria-label="Предыдущий набор" style="left:159.5px;top:523px">
+    <svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="48.658" cy="48.658" r="48.658" fill="#fff"/><path transform="matrix(-1 0 0 1 97.316 0)" d="M35 39.4565C35 32.9594 39.9978 31.9598 42.9965 31.9598C45.9951 31.9598 50.9929 34.9585 54.4914 39.4565C57.2901 43.0549 60.9885 47.453 61.9881 48.9523C60.9885 49.9519 57.2901 54.8497 54.4914 58.4481C50.9929 62.9461 45.9951 65.9448 42.9965 65.9448C39.9978 65.9448 35 64.9453 35 58.4481C35 53.2504 39.9978 49.9519 42.4967 48.9523C39.9978 47.9528 35 44.6542 35 39.4565Z" fill="#FF8200"/></svg>
+  </button>
+  <button class="a gc-arr reveal" id="gc-next" type="button" aria-label="Следующий набор" style="left:1650.5px;top:523px">
+    <svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="48.658" cy="48.658" r="48.658" fill="#fff"/><path d="M35 39.4565C35 32.9594 39.9978 31.9598 42.9965 31.9598C45.9951 31.9598 50.9929 34.9585 54.4914 39.4565C57.2901 43.0549 60.9885 47.453 61.9881 48.9523C60.9885 49.9519 57.2901 54.8497 54.4914 58.4481C50.9929 62.9461 45.9951 65.9448 42.9965 65.9448C39.9978 65.9448 35 64.9453 35 58.4481C35 53.2504 39.9978 49.9519 42.4967 48.9523C39.9978 47.9528 35 44.6542 35 39.4565Z" fill="#FF8200"/></svg>
+  </button>
 
-  <a class="a btn-glass reveal" href="#" style="left:736.5px;top:893.34px;width:450.3px;height:85.73px"><span>Выбрать бокс</span></a>
+  <a class="a btn-glass btn-set reveal" href="#" style="left:736.5px;top:893.34px;width:450.3px;height:85.73px"><span>Собрать Набор</span></a>
 </section>
 
 <!-- ============ БЛОК 6. ПОБЕДИТЕЛИ ============ -->
@@ -252,10 +231,7 @@
     <div style="transform:scaleX(-1);width:1655.36px;height:843.24px;position:relative"><img src="assets/v2-win-ell.svg" alt="" style="position:absolute;inset:-18.77% -9.56%;width:auto;height:auto;max-width:none"></div>
   </div>
   <img class="a" id="winners-bg" src="assets/v2-winners-bg.svg" alt="" style="left:160px;top:96.96px;width:1587.83px;height:964.08px">
-  <div class="a w h-script" style="left:667.83px;top:153.27px;width:564.58px;height:156.67px">
-    <img class="a" src="assets/v2-pobed-2.svg" alt="" style="left:0;top:0;width:214.68px;height:114.21px">
-    <img class="a" src="assets/v2-pobed-1.svg" alt="" style="left:173.41px;top:52.22px;width:391.17px;height:104.45px">
-  </div>
+  <p class="a w h-word exo-b" style="left:669.92px;top:165.12px;width:568px;font-size:95.64px;text-align:center">Победители</p>
   <div class="a h-heart" style="left:1397.26px;top:153.27px;width:90.25px;height:67.64px"><img class="cover" src="assets/v4-win-hearts.png" alt=""></div>
   <div class="a flexc h-heart" style="left:301.77px;top:220.91px;width:61.5px;height:58.42px"><div style="transform:rotate(-62.67deg);width:40.91px;height:48.09px;position:relative;flex:none"><img class="fill" src="assets/v4-win-heart-b.png" alt=""></div></div>
   <div class="a flexc h-heart" style="left:473.87px;top:121.61px;width:110.65px;height:109.42px"><div style="transform:rotate(-48.97deg);width:71.7px;height:84.29px;position:relative;flex:none"><img class="fill" src="assets/v4-win-heart-b.png" alt=""></div></div>
@@ -287,11 +263,7 @@
 
 <!-- ============ БЛОК 7. ВОПРОСЫ И ОТВЕТЫ ============ -->
 <section class="sec" id="faq" style="top:6278px;height:1467px">
-  <div class="a w h-script" style="left:488.9px;top:104.29px;width:504.52px;height:147.28px">
-    <img class="a" src="assets/v2-vopr-1.svg" alt="" style="left:0;top:0;width:462.78px;height:147.28px">
-    <img class="a" src="assets/v2-vopr-2.svg" alt="" style="left:463.62px;top:52.36px;width:40.9px;height:49.99px">
-  </div>
-  <p class="a w h-word exo-b" style="left:1013.84px;top:123.71px;width:426px;font-size:97.86px;text-align:center">и ответы</p>
+  <p class="a w h-word exo-b" style="left:526.25px;top:123.71px;width:866px;font-size:97.86px;text-align:center">Вопросы и ответы</p>
   <div class="a flexc h-heart" style="left:1448.68px;top:37.82px;width:83.88px;height:85.9px">
     <div class="one-heart" style="transform:rotate(-106.01deg) scaleY(-1);width:70.09px;height:67.15px"><img src="assets/v3-hearts.png" alt=""></div>
   </div>
@@ -351,6 +323,19 @@
     </div>
   </div>
 </footer>
+
+<!-- Элементы с других KV — расставлены как в Figma (фрейм «Frame 435 + элементы KV», 430:144) -->
+<div id="kv-front" class="kv-layer" aria-hidden="true">
+  <div class="kv" data-hero data-sp="-0.35" data-cy="1063.8" style="left:-111.5px;top:947.7px;width:343.4px;height:232.2px"><div class="kv-in"><img src="assets/v5/kv-croissant.png" alt="" style="transform:matrix(0.9511,-0.309,0.309,0.9511,0,0);filter:blur(4px)"></div></div>
+  <div class="kv" data-sp="-0.22" data-cy="3133" style="left:1804.95px;top:2990.2px;width:180.9px;height:285.6px"><div class="kv-in"><img src="assets/v5/kv-strawberry-ring.png" alt="" style="transform:matrix(-0.7941,-0.6078,0.6078,-0.7941,0,0)"></div></div>
+  <div class="kv" data-sp="-0.25" data-cy="4104.5" style="left:-128.85px;top:4008.75px;width:283.7px;height:191.5px"><div class="kv-in"><img src="assets/v5/kv-croissant.png" alt="" style="transform:matrix(0.9999,0.0128,-0.0128,0.9999,0,0);filter:blur(1px)"></div></div>
+  <div class="kv" data-sp="-0.25" data-cy="5598.9" style="left:-58.95px;top:5500.75px;width:267.3px;height:196.3px"><div class="kv-in"><img src="assets/v5/kv-grapefruit.png" alt="" style="transform:matrix(0.9716,0.2365,-0.2365,0.9716,0,0);filter:blur(1.5px)"></div></div>
+  <div class="kv" data-sp="-0.28" data-cy="5898.2" style="left:1809.35px;top:5767.6px;width:165.9px;height:261.2px"><div class="kv-in"><img src="assets/v5/kv-strawberry-ring.png" alt="" style="transform:matrix(0.9659,-0.2588,0.2588,0.9659,0,0);filter:blur(2.5px)"></div></div>
+  <div class="kv" data-sp="-0.35" data-cy="6804.6" style="left:1761.85px;top:6711.35px;width:275.7px;height:186.5px"><div class="kv-in"><img src="assets/v5/kv-croissant.png" alt="" style="transform:matrix(0.866,0.5,-0.5,0.866,0,0);filter:blur(5px)"></div></div>
+  <div class="kv" data-sp="-0.3" data-cy="7066.7" style="left:-251.85px;top:6802.65px;width:334.5px;height:528.1px"><div class="kv-in"><img src="assets/v5/kv-strawberry-ring.png" alt="" style="transform:matrix(-0.5615,0.8275,-0.8275,-0.5615,0,0);filter:blur(4px) drop-shadow(0 22px 17px rgba(140,51,0,.28))"></div></div>
+  <div class="kv" data-sp="-0.22" data-cy="7665.3" style="left:1759.55px;top:7570.1px;width:259.7px;height:190.4px"><div class="kv-in"><img src="assets/v5/kv-grapefruit.png" alt="" style="transform:matrix(-0.9277,0.3732,0.3732,0.9277,0,0)"></div></div>
+</div>
+
 
 </div>
 </div>

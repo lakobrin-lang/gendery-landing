@@ -1,0 +1,20 @@
+<svg width="98" height="98" viewBox="0 0 98 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="98" height="98" fill="#2B2B2B"/>
+<g id="Frame 435" clip-path="url(#clip0_8_40)">
+<rect width="1920" height="8272" transform="translate(-1651 -4564)" fill="#FF8500"/>
+<g id="Frame 433">
+<rect x="-1651" y="-4563.5" width="1919.5" height="8271" stroke="black"/>
+<g id="main_005">
+<g id="Group 2131388260">
+<circle id="Ellipse 102" cx="48.658" cy="48.658" r="48.658" fill="white"/>
+<path id="Union" d="M35 39.4565C35 32.9594 39.9978 31.9598 42.9965 31.9598C45.9951 31.9598 50.9929 34.9585 54.4914 39.4565C57.2901 43.0549 60.9885 47.453 61.9881 48.9523C60.9885 49.9519 57.2901 54.8497 54.4914 58.4481C50.9929 62.9461 45.9951 65.9448 42.9965 65.9448C39.9978 65.9448 35 64.9453 35 58.4481C35 53.2504 39.9978 49.9519 42.4967 48.9523C39.9978 47.9528 35 44.6542 35 39.4565Z" fill="#FF8200"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_8_40">
+<rect width="1920" height="8272" fill="white" transform="translate(-1651 -4564)"/>
+</clipPath>
+</defs>
+</svg>

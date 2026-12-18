@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 #scaler{position:relative;width:100%;overflow:hidden}
 #page{position:absolute;left:0;top:0;width:1920px;height:8272px;transform-origin:0 0;background:#ff8500}
 .sec{position:absolute;left:0;width:1920px;overflow:hidden}
-#hero{background:#717171}
+#hero{background:#ff8500}
 .a{position:absolute}
 .flexc{display:flex;align-items:center;justify-content:center}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
@@ -55,8 +55,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .burst-heart img{position:absolute;height:128.73%;left:-0.16%;top:0;width:164.56%;max-width:none}
 
 /* ---------- Блок 2 ---------- */
-.card-step{width:450.93px;height:244.39px;border-radius:17.79px;
-  background-image:linear-gradient(167.27deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%),linear-gradient(.27deg,rgba(255,255,255,.4) 5.92%,rgba(255,255,255,.284) 85.38%)}
+.card-step{width:450.93px;height:244.39px;border-radius:17.79px;background:#fff9f08c}
 .step-num{width:87.16px;font:700 61.47px/normal Montserrat;color:#5f23a0;text-align:center}
 .step-title{font:800 37.36px/39.4px Montserrat;color:#632b85;letter-spacing:-.37px}
 .step-text{font:600 21.24px/normal Montserrat;color:#632b85}
@@ -70,15 +69,28 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .ell img{position:absolute;width:auto;height:auto;max-width:none}
 .prize-card-t{font:700 37.73px/36px Montserrat}
 .footnote{font:500 17.73px/normal Montserrat;text-transform:lowercase;opacity:.7}
-.box-card{width:784.5px;height:262.77px;background:url(assets/v3-boxes-union.svg) no-repeat;background-size:1586.834px 552.051px}
-/* бирка обрезается по форме своей плашки (маска из макета) */
-.tag-clip{width:453.33px;height:255.29px;-webkit-mask:url(assets/v3-tag-mask.svg) 0 0/100% 100% no-repeat;mask:url(assets/v3-tag-mask.svg) 0 0/100% 100% no-repeat;pointer-events:none}
-.tag{left:10.38px;top:4.14px;width:485.71px;height:244.54px;transform-origin:88% 42%;will-change:transform}
-.tag-in{position:relative;flex:none;width:481.87px;height:236.61px;transform:rotate(.95deg)}
-.tag-in img{object-fit:cover}
-.box-clip{overflow:hidden;border-radius:23px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.box-img{overflow:hidden}
-.box-img img{position:absolute;top:-56.26%;height:189.86%;max-width:none}
+/* ---------- Блок 5: карусель подарочных наборов ---------- */
+#gc{pointer-events:none}
+#gc-glow{pointer-events:none}
+.gift{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity,filter}
+.gift-in{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
+.gift-in img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
+.gc-arr{width:97.32px;height:97.32px;padding:0;border-radius:50%;cursor:pointer;z-index:6;
+  filter:drop-shadow(0 6px 14px rgba(180,70,0,.25));transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s}
+.gc-arr svg{display:block;width:100%;height:100%}
+.gc-arr:hover{transform:scale(1.08);filter:drop-shadow(0 8px 20px rgba(180,70,0,.38))}
+.gc-arr:active{transform:scale(.94)}
+.gc-arr:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn-set{z-index:6;background-image:linear-gradient(175.46deg,rgba(255,190,107,.41) 14.36%,rgba(255,198,120,.324) 42.99%,rgba(255,212,124,.418) 86.98%),linear-gradient(.09deg,rgba(255,255,255,.3) 5.92%,rgba(255,255,255,.213) 85.38%)}
+
+/* ---------- Элементы с других KV: парят по краям, двигаются с параллаксом ---------- */
+.sec{z-index:1}
+.kv-layer{position:absolute;left:0;top:0;width:1920px;height:8272px;pointer-events:none;overflow:hidden}
+#kv-front{z-index:5}
+.sec>.kv{z-index:3;pointer-events:none}
+.kv{position:absolute;will-change:transform}
+.kv-in{position:absolute;inset:0;will-change:transform}
+.kv-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
 
 /* ---------- Блок 6 ---------- */
 .phone-check{display:flex;align-items:center;justify-content:space-between;padding:0 18.15px 0 25.92px;background:#ffffff57;border-radius:15.55px}
