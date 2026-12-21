@@ -2,7 +2,7 @@
 (() => {
   const HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'; // sha-256 пароля
   const KEY = 'gendery-ok';
-  const run = () => { const s = document.createElement('script'); s.src = 'main.js?v=20261221a'; document.body.appendChild(s); };
+  const run = () => { const s = document.createElement('script'); s.src = 'main.js?v=20261221b'; document.body.appendChild(s); };
   if (sessionStorage.getItem(KEY) === HASH) { run(); return; }
 
   document.documentElement.style.overflow = 'hidden';

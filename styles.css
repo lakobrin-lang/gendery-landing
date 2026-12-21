@@ -94,15 +94,16 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 
 /* ---------- Блок 6 ---------- */
 .phone-check{display:flex;align-items:center;justify-content:space-between;padding:0 18.15px 0 25.92px;background:#ffffff57;border-radius:15.55px}
-.phone-check input{flex:1;font:500 25.92px/1.2 Montserrat;color:#fff}
-.phone-check input::placeholder{color:#ffffffb3}
-.phone-check button{width:279.11px;padding:8.64px 17.28px;background:#fff;border-radius:15.55px;font:700 29.38px/1.2 Montserrat;color:#632b85;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.phone-check input{flex:1;font:500 25.92px/1.2 Montserrat;color:#632b85}
+.phone-check input::placeholder{color:#632b85;opacity:1}
+.phone-check button{width:279.11px;padding:8.64px 17.28px;background:#fff;border-radius:11px;font:700 29.38px/1.2 Montserrat;color:#632b85;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .phone-check button:hover{transform:scale(1.03)}
 .waves{display:flex;gap:13.83px}
-.wave{width:185.78px;height:47.53px;padding:0;border-radius:25.92px;background:#ffffff57;font:500 20.74px/normal Montserrat;text-align:center;cursor:pointer;transition:background .35s,font-weight .35s}
-.wave.active{background:#632b85;font-weight:700}
-.main-prize-row{display:flex;align-items:center;justify-content:center;background:#ffffff57;border-radius:15.55px;font:700 35.44px/normal Montserrat;cursor:pointer}
-.winners-list{display:flex;flex-direction:column;gap:34.57px;padding:27.78px;border-radius:15.55px;background:#ff850038}
+.wave{width:185.78px;height:47.53px;padding:0;border:1.86px solid #ffffff57;border-radius:25.92px;background:linear-gradient(90deg,rgba(255,245,213,.42),rgba(255,245,213,.42)),linear-gradient(90deg,rgba(255,133,0,.3),rgba(255,133,0,.3)),linear-gradient(173.4deg,rgba(255,190,107,.546) 14.36%,rgba(255,198,120,.432) 42.99%,rgba(255,212,124,.558) 86.98%);font:600 20.74px/normal Montserrat;color:#632b85;text-align:center;cursor:pointer;transition:background .35s,color .35s,transform .3s}
+.wave:hover{transform:translateY(-2px)}
+.wave.active{background:#632b85;border-color:#632b85;color:#fff;font-weight:700}
+.main-prize-row{display:flex;align-items:center;justify-content:center;background:#fff;border:1.86px solid #ffffff57;border-radius:15.55px;font:700 35.44px/normal Montserrat;color:#632b85;cursor:pointer}
+.winners-list{display:flex;flex-direction:column;gap:34.57px;padding:25.92px;border:1.86px solid #ffffff57;border-radius:15.55px;background:linear-gradient(90deg,rgba(255,245,213,.42),rgba(255,245,213,.42)),linear-gradient(90deg,rgba(255,133,0,.3),rgba(255,133,0,.3));color:#632b85}
 .winners-list .row{display:flex;gap:103.69px;font-size:34.57px;line-height:1.1;white-space:nowrap}
 .winners-list b{font-weight:700}
 .winners-list span{font-weight:500}
