@@ -186,8 +186,9 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .m-wf img{max-width:none}
 .m-card-t{font:700 16px/15.48px Montserrat;color:#632b85}
 #page.m .footnote.m-foot{font-size:9px;opacity:.7}
-.m-set-plate{width:167px;height:98px;border-radius:10px;background:#fff9f073;-webkit-backdrop-filter:blur(4.3px);backdrop-filter:blur(4.3px)}
-.m-set-plate.m-set-on{background-image:linear-gradient(180deg,rgba(255,255,255,.29) 0%,rgba(255,255,255,.57) 50.5%,rgba(255,255,255,.34) 97.6%);background-color:#fff9f073}
+.m-set-plate{width:166.5px;height:98.5px;border-radius:10px;background:#fff9f073;-webkit-backdrop-filter:blur(4.3px);backdrop-filter:blur(4.3px)}
+.m-set-plate::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.29) 0%,rgba(255,255,255,.57) 50.5%,rgba(255,255,255,.34) 97.6%);opacity:0;transition:opacity .4s ease}
+.m-set-plate.m-set-on::before{opacity:1}
 #gc-main{will-change:transform}
 #gc-main .gift-in img{position:absolute;max-width:none;display:block}
 /* победители */
@@ -228,3 +229,11 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 .m-soc:active{transform:scale(.95)}
 .store.m-store{position:absolute;width:166px;height:52px;border-radius:12.4px}
 .legal.m-legal{font-size:9px;letter-spacing:.18px}
+/* мобильные наборы: кнопки и смена большой коробки */
+button.m-set-plate{padding:0;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .35s ease,box-shadow .35s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+button.m-set-plate:active{transform:scale(.97)}
+.m-set-img{pointer-events:none;z-index:2}
+#page.m #gc-glow{z-index:0}
+#page.m #gc-main{z-index:3}
+.m-big{opacity:0}
+.m-big.on{opacity:1}

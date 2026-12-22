@@ -37,6 +37,26 @@
   document.querySelectorAll('.wave').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.wave').forEach(x => x.classList.toggle('active', x === b));
   }));
+  // Наборы на телефоне: нажатая кнопка загорается, большая коробка плавно, но быстро сменяется
+  const setBtns = [...document.querySelectorAll('#boxes [data-set]')];
+  const bigs = [...document.querySelectorAll('#gc-main .m-big')];
+  let curSet = 0;
+  function showSet(i) {
+    if (i === curSet || !bigs[i]) return;
+    const old = bigs[curSet], nw = bigs[i];
+    curSet = i;
+    setBtns.forEach((b, k) => { b.classList.toggle('m-set-on', k === i); b.setAttribute('aria-pressed', k === i); });
+    bigs.forEach(b => b.classList.toggle('on', b === nw));
+    if (!window.gsap || root.classList.contains('no-anim')) return;
+    gsap.killTweensOf(bigs);
+    bigs.forEach(b => { if (b !== old && b !== nw) gsap.set(b, { opacity: 0 }); });
+    gsap.fromTo(old, { opacity: 1 }, { opacity: 0, scale: 0.94, y: 8, filter: 'blur(6px)', duration: 0.28, ease: 'power2.in' });
+    gsap.fromTo(nw, { opacity: 0, scale: 1.06, y: -6, filter: 'blur(6px)' },
+      { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power3.out', delay: 0.1, clearProps: 'filter' });
+    gsap.fromTo('#gc-glow', { scale: 0.92, opacity: 0.55 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out', overwrite: 'auto' });
+  }
+  setBtns.forEach(b => b.addEventListener('click', () => showSet(+b.dataset.set)));
+
   // FAQ на телефоне: вопрос раскрывается по нажатию, остальные закрываются
   if (MOB) document.querySelectorAll('.faq-item').forEach(it => it.addEventListener('click', () => {
     const open = !it.classList.contains('open');
@@ -69,7 +89,7 @@
       if (window.gsap) gsap.set(el, st);
       else Object.assign(el.style, { transform: `translate(${st.x}px,${st.y}px) scale(${st.scale})`, opacity: st.opacity, filter: st.filter });
     });
-    const glow = document.getElementById('gc-glow'); if (glow) glow.style.zIndex = 2;
+    const glow = document.getElementById('gc-glow'); if (glow && !MOB) glow.style.zIndex = 2;
   }
   placeGifts();
 
@@ -204,9 +224,9 @@
 
   /* ---------- БЛОК 1: интро ---------- */
   // центр клубники (точка, откуда разлетаются сердечки)
-  const SX = MOB ? 11.6 + 356.4 / 2 : 871.55 + 878.01 / 2, SY = MOB ? 358.8 + 227.8 / 2 : 277.49 + 561.18 / 2;
+  const SX = MOB ? 11.6 + 356.4 / 2 : 871.55 + 878.01 / 2, SY = MOB ? 324.8 + 227.8 / 2 : 277.49 + 561.18 / 2;
   // название акции: место и размер в макете
-  const HT = MOB ? { x: 25, y: 136, w: 326, h: 199, vh: 746 } : { x: 222.45, y: 288.43, w: 615.35, h: 375.7, vh: 1080 };
+  const HT = MOB ? { x: 24.5, y: 102, w: 326.1, h: 199.1, vh: 746 } : { x: 222.45, y: 288.43, w: 615.35, h: 375.7, vh: 1080 };
 
   function intro() {
     const ht = document.getElementById('ht');
@@ -217,7 +237,7 @@
     const dy = vh / 2 - (HT.y + HT.h / 2);
 
     gsap.set(white, { opacity: 1 });
-    gsap.set(ht, { x: dx, y: dy, scale: 1.12, '--tc': '#ff8500' });
+    gsap.set(ht, { x: dx, y: dy, scale: MOB ? 0.9 : 1.12, '--tc': '#ff8500' });
     gsap.set('#strawberry', { opacity: 0, scale: 0.82, x: 60 * A, filter: MOB ? 'blur(10px)' : 'blur(18px)' });
     gsap.set('.hero-ui', SOFT_FROM);
     // элементы KV первого экрана появляются вместе с фоном
