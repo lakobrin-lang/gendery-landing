@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дикси — Выиграй подарки для себя и любимых</title>
-<link rel="stylesheet" href="styles.css?v=20261222b">
+<link rel="stylesheet" href="styles.css?v=20261222m">
 </head>
 <body>
 <div id="scaler">
-<div id="page">
+<div id="page"></div>
+</div>
+
+<!-- Десктоп (1920) и мобильная версия (375) — на страницу вставляется только нужная, см. main.js -->
+<template id="tpl-d">
 
 <!-- ============ БЛОК 1. ГЛАВНАЯ ============ -->
 <section class="sec" id="hero" style="top:0;height:1080px">
@@ -329,12 +333,211 @@
   <div class="kv" data-sp="-0.22" data-cy="7665.3" style="left:1759.55px;top:7570.1px;width:259.7px;height:190.4px"><div class="kv-in"><img src="assets/v5/kv-grapefruit.png" alt="" style="transform:matrix(-0.9277,0.3732,0.3732,0.9277,0,0)"></div></div>
 </div>
 
+</template>
 
-</div>
-</div>
+<template id="tpl-m">
+<!-- ============ МОБ. БЛОК 1. ГЛАВНАЯ (Figma 581:3176) ============ -->
+<section class="sec" id="hero" style="top:0;height:746px">
+  <div class="hero-bg-layer">
+    <div class="a" style="left:0;top:0;width:375px;height:596px"><img class="fill" src="assets/m/hero-bg.png" alt=""></div>
+    <div class="a" style="left:0;top:640px;width:375px;height:106px;background:linear-gradient(180deg,rgba(255,133,0,0) 0%,#ff8500 100%);pointer-events:none"></div>
+  </div>
+  <div class="intro-white"></div>
+
+  <div class="a" id="strawberry" style="left:11.6px;top:358.8px;width:356.4px;height:227.8px">
+    <div class="levitate" style="position:absolute;inset:0"><img class="fill" src="assets/m/strawberry.png" alt="Клубника в шоколаде"></div>
+  </div>
+  <div id="heart-burst" class="a" style="left:0;top:0;width:375px;height:746px;pointer-events:none"></div>
+
+  <div class="a flexc hero-heart" style="left:20.5px;top:558.1px;width:37.1px;height:37.9px"><div class="one-heart" style="transform:rotate(-72.7deg);width:30.6px;height:29.3px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a flexc hero-heart" style="left:268.6px;top:86.1px;width:23.7px;height:23.5px"><div class="one-heart" style="transform:rotate(-30.9deg);width:17.6px;height:16.9px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a hero-heart" style="left:294.9px;top:114.9px;width:56.2px;height:42.1px"><img class="cover" src="assets/hearts.png" alt=""></div>
+  <div class="a flexc hero-heart" style="left:56.6px;top:571.4px;width:26.2px;height:26px"><div class="one-heart" style="transform:rotate(-33.2deg);width:19.3px;height:18.4px"><img src="assets/hearts.png" alt=""></div></div>
+
+  <!-- шапка -->
+  <div class="a hero-ui" style="left:16px;top:14px;width:343px;height:52px;background:#ea6b11b8;border-radius:26px"></div>
+  <a class="a hero-ui" href="#" style="left:32px;top:25.5px;width:115px;height:29.5px" aria-label="Дикси"><img class="fill" src="assets/v2-logo.svg" alt=""></a>
+  <button class="a hero-ui m-burger" type="button" aria-label="Меню" style="left:315px;top:22px;width:38px;height:36px"><i></i><i></i><i></i></button>
+
+  <p class="a hero-ui dates m-dates" style="left:61.5px;top:622px;width:252px">с <b>25 января 2027</b> по <b>21 марта 2027</b></p>
+  <a class="a btn-glass btn-white hero-ui m-btn" href="#rules" style="left:17px;top:648px;width:341px;height:47px"><span>Участвовать</span></a>
+
+  <!-- название акции: те же 4 строки, что на десктопе, в масштабе 0.5298 -->
+  <div class="a" id="ht" style="left:25px;top:136px;width:326px;height:199px">
+    <div class="a w hl" style="left:0;top:0;width:260.08px;height:60.96px"><div class="ln" style="-webkit-mask-image:url(assets/title-a.png);mask-image:url(assets/title-a.png);-webkit-mask-size:260.08px 108.23px;mask-size:260.08px 108.23px;-webkit-mask-position:0 0;mask-position:0 0"></div></div>
+    <div class="a w hl" style="left:53.08px;top:63.24px;width:260.08px;height:45.21px"><div class="ln" style="-webkit-mask-image:url(assets/title-a.png);mask-image:url(assets/title-a.png);-webkit-mask-size:260.08px 108.23px;mask-size:260.08px 108.23px;-webkit-mask-position:0 -63.01px;mask-position:0 -63.01px"></div></div>
+    <div class="a w hl" style="left:1.02px;top:110.74px;width:169.62px;height:37.71px"><div class="ln" style="-webkit-mask-image:url(assets/title-b.png);mask-image:url(assets/title-b.png)"></div></div>
+    <div class="a w hl" style="left:30.6px;top:142.86px;width:295.39px;height:56.18px"><div class="ln" style="-webkit-mask-image:url(assets/title-c.png);mask-image:url(assets/title-c.png)"></div></div>
+  </div>
+</section>
+
+<!-- ============ МОБ. БЛОК 2. УСЛОВИЯ АКЦИИ ============ -->
+<section class="sec" id="rules" style="top:746px;height:746px">
+  <p class="a w h-word exo-b" style="left:54px;top:44px;width:266px;font-size:34px;text-align:center">Условия акции</p>
+  <div class="a h-heart" style="left:303px;top:67.7px;width:56px;height:47.6px" ><div class="a flexc" style="inset:0"><div style="transform:rotate(164.6deg) scaleY(-1);width:48.2px;height:36.1px;position:relative;flex:none"><img class="cover" src="assets/hearts.png" alt=""></div></div></div>
+  <div class="a flexc h-heart" style="left:11.7px;top:40.1px;width:33.4px;height:32.6px"><div class="one-heart" style="transform:rotate(164.9deg) scaleY(-1);width:27.5px;height:26.3px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a h-heart" style="left:304.4px;top:689.5px;width:48.3px;height:50.4px"><div class="a flexc" style="inset:0"><div style="transform:rotate(-53.2deg);width:40.3px;height:30.2px;position:relative;flex:none"><img class="cover" src="assets/hearts.png" alt=""></div></div></div>
+
+  <div class="a m-plate" data-c="1" style="left:16px;top:135px;width:322px;height:163px"></div>
+  <div class="a" data-cc="1" style="left:31px;top:112px;width:45px;height:45px"><img class="fill" src="assets/circle.svg" alt=""></div>
+  <p class="a m-num" data-cc="1" style="left:31px;top:115px">1</p>
+  <p class="a m-step-t" data-cc="1" style="left:39px;top:170px;width:153px">Активируй купон</p>
+  <p class="a m-step-s" data-cc="1" style="left:39px;top:224px;width:118px">в приложении ДИКСИ</p>
+  <div class="a" data-f="1" style="left:231px;top:113.7px;width:128.9px;height:204.6px"><img class="fill" src="assets/m/step-phone.png" alt="Приложение Дикси: Клуб Друзей"></div>
+
+  <div class="a m-plate" data-c="2" style="left:16px;top:334px;width:322px;height:163px"></div>
+  <div class="a" data-cc="2" style="left:26px;top:309px;width:45px;height:45px"><img class="fill" src="assets/circle.svg" alt=""></div>
+  <p class="a m-num" data-cc="2" style="left:26px;top:312px">2</p>
+  <p class="a m-step-t" data-cc="2" style="left:36px;top:370px;width:209px;letter-spacing:-.24px">Совершай покупку</p>
+  <p class="a m-step-s" data-cc="2" style="left:36px;top:425px;width:192px">от 1000 рублей<br>с Картой Клуба</p>
+  <div class="a" data-f="2" style="left:111.6px;top:267.2px;width:263.4px;height:315.2px"><img class="fill" src="assets/m/step-basket.png" alt="Корзина с продуктами"></div>
+
+  <div class="a m-plate" data-c="3" style="left:16px;top:537px;width:322px;height:163px"></div>
+  <div class="a" data-cc="3" style="left:30px;top:514px;width:45px;height:45px"><img class="fill" src="assets/circle.svg" alt=""></div>
+  <p class="a m-num" data-cc="3" style="left:30px;top:517px">3</p>
+  <p class="a m-step-t" data-cc="3" style="left:39px;top:572px;width:286px;letter-spacing:-.72px">Участвуй<br>в розыгрыше</p>
+  <p class="a m-step-s" data-cc="3" style="left:39px;top:627px;width:192px">призов от Дикси</p>
+  <div class="a" data-f="3" style="left:188.3px;top:518.7px;width:183.1px;height:193.6px"><img class="fill" src="assets/m/step-gift.png" alt="Подарок"></div>
+</section>
+
+<!-- ============ МОБ. БЛОК 3. ГЛАВНЫЙ ПРИЗ ============ -->
+<section class="sec" id="main-prize" style="top:1492px;height:746px">
+  <div class="a" id="prize-panel" style="left:35px;top:158px;width:305px;height:510px;border-radius:32px;box-shadow:0 .8px 14.7px .8px #d06c157d;background-image:linear-gradient(167.35deg,rgba(255,190,107,.41) 14.36%,rgba(255,198,120,.324) 42.99%,rgba(255,212,124,.418) 86.98%),linear-gradient(.27deg,rgba(255,255,255,.25) 5.92%,rgba(255,255,255,.177) 85.38%)"></div>
+  <div class="a" id="prize-glows" style="left:35px;top:158px;width:305px;height:510px;pointer-events:none"></div>
+  <p class="a w h-word exo-b" style="left:81px;top:44px;width:212px;font-size:52px;line-height:41px;text-align:center">Главный</p>
+  <p class="a w h-word exo-b" style="left:81px;top:85px;width:212px;font-size:52px;line-height:41px;text-align:center">приз</p>
+  <div class="a h-heart flexc" style="left:26px;top:9.7px;width:37.7px;height:38.7px"><div class="one-heart" style="transform:rotate(-74deg);width:31.5px;height:30.2px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a h-heart" style="left:289px;top:100.9px;width:51.1px;height:38.3px"><img class="cover" src="assets/hearts.png" alt=""></div>
+  <div class="a" id="prize-wrap" style="left:-0.8px;top:189.6px;width:377.2px;height:509.1px">
+    <div class="a" id="prize-comp" style="inset:0"><img class="fill" src="assets/m/prize-main.png" alt="Сертификат на путешествие 200 000 ₽, чемодан, самолёт и фотоаппарат"></div>
+  </div>
+  <p class="a footnote prize-txt" style="left:16px;top:694px;width:343px;font-family:'Exo Soft';font-weight:600;font-size:9px;opacity:.6">*представленные призы могут отличаться от действительности</p>
+  <div class="a h-heart flexc" style="left:315.7px;top:683.7px;width:37.7px;height:38.7px"><div class="one-heart" style="transform:rotate(-74deg);width:31.5px;height:30.2px"><img src="assets/hearts.png" alt=""></div></div>
+</section>
+
+<!-- ============ МОБ. БЛОК 4. ЕЖЕНЕДЕЛЬНЫЕ ПРИЗЫ ============ -->
+<section class="sec" id="weekly" style="top:2238px;height:746px">
+  <p class="a w h-word exo-b" style="left:47px;top:39px;width:281px;font-size:34px;line-height:27px;text-align:center">Еженедельные</p>
+  <p class="a w h-word exo-b" style="left:47px;top:66px;width:281px;font-size:34px;line-height:27px;text-align:center">призы</p>
+  <div class="a h-heart flexc" style="left:23.9px;top:20px;width:24.9px;height:25.5px"><div class="one-heart" style="transform:rotate(-72.1deg);width:20.4px;height:19.6px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a h-heart" style="left:301.4px;top:81.6px;width:51.1px;height:38.3px"><img class="cover" src="assets/hearts.png" alt=""></div>
+
+  <img class="a" data-c="1" src="assets/m/card-union.svg" alt="" style="left:16px;top:130.7px;width:162.11px;height:265.42px">
+  <div class="a m-wf" data-f="1" style="left:16px;top:216.2px"><img class="a" src="assets/m/w-home.png" alt="Подушка, тарелка и чайник" style="left:10.4px;top:15.4px;width:141.4px;height:147.8px"></div>
+  <p class="a m-card-t" data-cc="1" style="left:32px;top:144px;width:118px">Сертификат в магазин для дома</p>
+
+  <img class="a" data-c="2" src="assets/m/card-union.svg" alt="" style="left:196.9px;top:130.7px;width:162.11px;height:265.42px">
+  <div class="a m-wf" data-f="2" style="left:196.9px;top:216.2px"><img class="a" src="assets/m/w-cosm.png" alt="Косметика" style="left:13.7px;top:3.7px;width:125px;height:155.2px"></div>
+  <p class="a m-card-t" data-cc="2" style="left:211px;top:144px;width:118px">Сертификат в магазин косметики</p>
+
+  <img class="a" data-c="3" src="assets/m/card-union.svg" alt="" style="left:16px;top:418.7px;width:162.11px;height:265.42px">
+  <div class="a m-wf" data-f="3" style="left:16px;top:504.2px"><img class="a" src="assets/m/w-tech.png" alt="Ноутбук, наушники и камера" style="left:3.8px;top:4.8px;width:155.6px;height:145.6px"></div>
+  <p class="a m-card-t" data-cc="3" style="left:30px;top:432px;width:118px">Сертификат в магазин электроники</p>
+
+  <img class="a" data-c="4" src="assets/m/card-union.svg" alt="" style="left:196.9px;top:418.7px;width:162.11px;height:265.42px">
+  <div class="a m-wf" data-f="4" style="left:196.9px;top:504.2px"><img class="a" src="assets/m/w-market.png" alt="Подарочный сертификат" style="left:18.8px;top:9.6px;width:121.2px;height:150.4px"></div>
+  <p class="a m-card-t" data-cc="4" style="left:208px;top:432px;width:142px">Сертификат на маркетплейс</p>
+
+  <p class="a footnote m-foot" style="left:16px;top:697px;width:335px">*маркетплейс*&nbsp; – электронный магазин товаров</p>
+  <p class="a footnote m-foot" style="left:16px;top:711px;width:335px">*представленные призы могут отличаться от действительности</p>
+</section>
+
+<!-- ============ МОБ. БЛОК 5. СОБЕРИ ПОДАРОЧНЫЙ НАБОР ============ -->
+<section class="sec" id="boxes" style="top:2984px;height:736px">
+  <p class="a w h-word exo-b" style="left:20px;top:35px;width:334px;font-size:34px;line-height:28px;text-align:center">Собери</p>
+  <p class="a w h-word exo-b" style="left:20px;top:63px;width:334px;font-size:34px;line-height:28px;text-align:center">подарочный набор</p>
+  <p class="a w h-word exo-b" style="left:65px;top:98px;width:245px;font-size:24px;text-align:center">в приложении Дикси</p>
+  <div class="a h-heart flexc" style="left:46.8px;top:19.4px;width:24.9px;height:25.5px"><div class="one-heart" style="transform:rotate(-74deg);width:20.8px;height:19.9px"><img src="assets/hearts.png" alt=""></div></div>
+  <div class="a h-heart" style="left:36.4px;top:146.5px;width:32.4px;height:24.3px"><img class="cover" src="assets/hearts.png" alt="" style="transform:scaleX(-1)"></div>
+  <div class="a h-heart flexc" style="left:314.8px;top:131.7px;width:33.6px;height:34.4px"><div class="one-heart" style="transform:rotate(-106deg) scaleY(-1);width:28px;height:26.9px"><img src="assets/hearts.png" alt=""></div></div>
+
+  <div class="a" id="gc-glow" style="left:-23.5px;top:141.5px;width:427px;height:259px"><img class="fill" src="assets/m/glow.png" alt=""></div>
+  <div class="a" id="gc-main" style="left:2px;top:126.1px;width:369.7px;height:227.9px"><div class="gift-in"><img src="assets/m/set-papa.png" alt="Набор для папы" style="left:0;top:0;width:100%;height:100%"></div></div>
+
+  <div class="a m-set-plate m-set-on" data-c="1" style="left:16px;top:383px"></div>
+  <div class="a m-set-plate" data-c="2" style="left:192px;top:383px"></div>
+  <div class="a m-set-plate" data-c="3" style="left:16px;top:491px"></div>
+  <div class="a m-set-plate" data-c="4" style="left:192px;top:491px"></div>
+  <div class="a" data-f="1" style="left:19.2px;top:375.6px;width:153.9px;height:94.9px"><img class="fill" src="assets/m/set-s1.png" alt="Подарочный набор"></div>
+  <div class="a" data-f="2" style="left:196.4px;top:373.4px;width:154.9px;height:107.7px"><img class="fill" src="assets/m/set-s2.png" alt="Подарочный набор"></div>
+  <div class="a" data-f="3" style="left:18.2px;top:481.6px;width:154.9px;height:107.7px"><img class="fill" src="assets/m/set-s3.png" alt="Подарочный набор"></div>
+  <div class="a" data-f="4" style="left:196.6px;top:482.9px;width:157.9px;height:105.7px"><img class="fill" src="assets/m/set-s4.png" alt="Подарочный набор"></div>
+
+  <a class="a btn-glass btn-white m-btn reveal" href="#" style="left:16px;top:634px;width:343px;height:51px;border-radius:13.2px"><span>Собрать набор</span></a>
+</section>
+
+<!-- ============ МОБ. БЛОК 6. ПОБЕДИТЕЛИ ============ -->
+<section class="sec" id="winners" style="top:3720px;height:746px">
+  <div class="a" id="winners-bg" style="left:16px;top:16px;width:343px;height:739px;border-radius:28px;background:linear-gradient(90deg,rgba(255,245,213,.42),rgba(255,245,213,.42)),linear-gradient(90deg,rgba(255,133,0,.3),rgba(255,133,0,.3)),linear-gradient(173.4deg,rgba(255,190,107,.546) 14.36%,rgba(255,198,120,.432) 42.99%,rgba(255,212,124,.558) 86.98%)"></div>
+  <p class="a w h-word exo-b" style="left:77px;top:44px;width:220px;font-size:34px;text-align:center">Победители</p>
+  <div class="a h-heart flexc" style="left:40.5px;top:35.2px;width:36.9px;height:35.1px"><div style="transform:rotate(-62.7deg);width:24.5px;height:28.9px;position:relative;flex:none"><img class="fill" src="assets/v4-win-heart-b.png" alt=""></div></div>
+  <div class="a h-heart flexc" style="left:300px;top:27.5px;width:53.3px;height:46px"><div style="transform:rotate(17.7deg);width:45.1px;height:33.8px;position:relative;flex:none"><img class="cover" src="assets/v4-win-hearts.png" alt=""></div></div>
+
+  <form class="a m-phone reveal" style="left:32px;top:110px;width:311px" onsubmit="return false">
+    <input type="tel" placeholder="Введите номер телефона" aria-label="Номер телефона">
+    <button type="submit">Проверить</button>
+  </form>
+  <div class="a m-waves reveal" style="left:32px;top:228px;width:311px">
+    <button class="wave active">Волна 1</button>
+    <button class="wave">Волна 2</button>
+    <button class="wave">Волна 3</button>
+    <button class="wave">Волна 4</button>
+    <button class="wave">Волна 5</button>
+    <button class="wave">Волна 6</button>
+    <button class="wave">Волна 7</button>
+  </div>
+  <button class="a main-prize-row m-mprow reveal" style="left:32px;top:312px;width:311px;height:40px">Главный приз</button>
+  <div class="a winners-list m-wlist reveal" style="left:32px;top:364px;width:311px;height:375px">
+    <div class="row"><b>+7 *** *** 11 11</b><span>Cертификат в ЦУМ на 50 000 рублей</span></div>
+    <div class="row"><b>+7 *** *** 11 11</b><span>Сертификат на игрушку своими руками</span></div>
+    <div class="row"><b>+7 *** *** 11 11</b><span>Сертификат на игрушку своими руками</span></div>
+    <div class="row"><b>+7 *** *** 11 11</b><span>Сертификат на игрушку своими руками</span></div>
+    <div class="row"><b>+7 *** *** 11 11</b><span>Сертификат на игрушку своими руками</span></div>
+    <div class="row"><b>+7 *** *** 11 11</b><span>Сертификат на игрушку своими руками</span></div>
+    <div class="a" style="left:290px;top:15px;width:6px;height:342px;background:#fff;border-radius:15.55px"></div>
+    <div class="a" style="left:290px;top:15px;width:6px;height:33px;background:#ff8200;border-radius:15.55px"></div>
+  </div>
+</section>
+
+<!-- ============ МОБ. БЛОК 7. ВОПРОСЫ И ОТВЕТЫ ============ -->
+<section class="sec" id="faq" style="top:4466px;height:746px">
+  <p class="a w h-word exo-b" style="left:46px;top:44px;width:283px;font-size:32px;text-align:center">Вопросы и ответы</p>
+  <div class="a h-heart" style="left:19.6px;top:16.3px;width:37px;height:27.7px"><img class="cover" src="assets/hearts.png" alt="" style="transform:scaleX(-1)"></div>
+  <div class="a h-heart flexc" style="left:316.8px;top:5.3px;width:37.7px;height:38.7px"><div class="one-heart" style="transform:rotate(-106deg) scaleY(-1);width:31.5px;height:30.2px"><img src="assets/hearts.png" alt=""></div></div>
+
+  <div class="a m-faq" style="left:16px;top:112px;width:343px">
+    <div class="faq-item" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Как получить электронные наклейки?</p><div class="ans"><div><p>30 наклеек необходимо накопить, чтобы приобрести игрушку за 49 рублей.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+    <div class="faq-item open" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Как получить электронные наклейки?</p><div class="ans"><div><p>30 наклеек необходимо накопить, чтобы приобрести игрушку за 49 рублей.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+    <div class="faq-item" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Есть ли ограничения по начислению наклеек?</p><div class="ans"><div><p>Текст ответа.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+    <div class="faq-item" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Есть ли ограничения по начислению наклеек?</p><div class="ans"><div><p>Текст ответа.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+    <div class="faq-item" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Есть ли ограничения по участию в акции?</p><div class="ans"><div><p>Текст ответа.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+    <div class="faq-item" tabindex="0"><div class="faq-fill"></div><div class="faq-body"><p class="q">Могу ли я подарить свои электронные наклейки?</p><div class="ans"><div><p>Текст ответа.</p></div></div></div><span class="faq-icon"><svg viewBox="0 0 98 98"><path d="M58.8588 37.9111C65.4016 37.9111 66.4082 42.944 66.4082 45.9638C66.4082 48.9835 63.3885 54.0165 58.8588 57.5395C55.2351 60.3579 50.8062 64.0823 49.2963 65.0889C48.2897 64.0823 43.3575 60.3579 39.7338 57.5395C35.2041 54.0165 32.1844 48.9835 32.1844 45.9638C32.1844 42.944 33.191 37.9111 39.7338 37.9111C44.968 37.9111 48.2897 42.944 49.2963 45.4605C50.3029 42.944 53.6246 37.9111 58.8588 37.9111Z"/></svg></span></div>
+  </div>
+</section>
+
+<!-- ============ МОБ. БЛОК 8. ФУТЕР ============ -->
+<footer class="sec" id="footer" style="top:5212px;height:746px">
+  <div class="a" id="footer-glow" style="left:-60px;top:420px;width:495px;height:420px;background:radial-gradient(closest-side,rgba(255,214,110,.55),rgba(255,214,110,0));pointer-events:none"></div>
+  <div class="a" id="footer-card" style="left:0;top:0;width:375px;height:746px">
+    <img class="a" src="assets/m/flogo.png" alt="Дикси" style="left:16px;top:30.2px;width:156.7px;height:55.7px">
+    <a class="a rules-btn m-rules" href="#" style="left:16px;top:100px;width:343px;height:52px">Правила акции</a>
+    <p class="a m-subs" style="left:16px;top:176px;width:166px">Подписывайтесь на нас в социальных сетях</p>
+    <a class="a m-soc" href="#" aria-label="Telegram" style="left:16px;top:236.2px"><img class="fill" src="assets/m/s-tg.png" alt=""></a>
+    <a class="a m-soc" href="#" aria-label="ВКонтакте" style="left:102.7px;top:236.2px"><img class="fill" src="assets/m/s-vk.png" alt=""></a>
+    <a class="a m-soc" href="#" aria-label="Одноклассники" style="left:16px;top:297.8px"><img class="fill" src="assets/m/s-ok.png" alt=""></a>
+    <a class="a m-soc" href="#" aria-label="Алло" style="left:102.7px;top:297.8px"><img class="fill" src="assets/m/s-allo.png" alt=""></a>
+    <img class="a" src="assets/m/qr.png" alt="QR-код для перехода в приложение, 18+" style="left:192px;top:170px;width:167px;height:181.7px">
+    <a href="#" class="a store m-store" aria-label="AppGallery" style="left:16px;top:364px"><img src="assets/stores.png" alt="" style="height:610.6%;left:-576.23%;top:-266.67%;width:699.1%"></a>
+    <a href="#" class="a store m-store" aria-label="RuStore" style="left:192px;top:364px"><img src="assets/stores.png" alt="" style="height:610.6%;left:-576.23%;top:-380.3%;width:699.1%"></a>
+    <a href="#" class="a store m-store" aria-label="Google Play" style="left:16px;top:424px"><img src="assets/stores.png" alt="" style="height:610.6%;left:-576.23%;top:-153.03%;width:699.1%"></a>
+    <a href="#" class="a store m-store" aria-label="App Store" style="left:192px;top:424px"><img src="assets/stores.png" alt="" style="height:610.6%;left:-576.23%;top:-39.39%;width:699.1%"></a>
+    <p class="a legal m-legal" style="left:16px;top:490px;width:343px">С 02.11.2026 по 20.12.2026 года активируйте купон «Амели», нажатием кнопки «Активировать» в разделе «Купоны» — «Мои купоны» в мобильном Приложении «Дикси: Клуб Друзей и доставка» (далее — МП), совершите покупку не менее 1 товара-участника Акции, с использованием карты участника «Клуба Друзей ДИКСИ» (правила участия в программе лояльности по ссылке: <a href="https://dixy.ru/docs/?CODE=pravila-uchastiya-v-aktsii-loyalnosti" target="_blank" rel="noopener">https://dixy.ru/docs/?CODE=pravila-uchastiya-v-aktsii-loyaln</a>…), в любом розничном магазине «Дикси» или при заказе в МП или на сайте <a href="https://dixy.ru/" target="_blank" rel="noopener">dixy.ru</a>, и участвуйте в розыгрыше призов. Общий срок акции: с 02.11.2026 г. по 28.02.2027 г. (включительно)<br>Призы могут отличаться по внешнему виду от их изображений в рекламе. Организатор вправе изменить сроки акции, правила акции или досрочно прекратить акцию. Количество призов ограничено. Информация об акции и об организаторе акции, правила акции, полный список товаров-участников акции, описание призов по телефону 8 (800) 101-1001 и на сайте <a href="https://amelie.dixy.ru/" target="_blank" rel="noopener">https://amelie.dixy.ru</a></p>
+  </div>
+</footer>
+</template>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="gate.js?v=20261222b"></script>
+<script src="gate.js?v=20261222m"></script>
 </body>
 </html>

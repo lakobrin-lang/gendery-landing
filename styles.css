@@ -161,3 +161,70 @@ button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
 /* белая кнопка первого экрана */
 .btn-glass.btn-white{background:#fff;color:#632b85;font:700 41.01px/normal Montserrat;box-shadow:0 .837px 14.731px .837px #d06c157d}
 .dates b{font-weight:700}
+
+/* FAQ: на устройствах без мыши вопрос раскрывается по нажатию (.open) */
+.faq-item.open .faq-fill{clip-path:inset(0 0 0 0 round 30px)}
+.faq-item.open .faq-body{padding-top:0}
+.faq-item.open .q{color:#5f23a0}
+.faq-item.open .ans{grid-template-rows:1fr}
+.faq-item.open .ans p{opacity:1;transform:none;transition-delay:.15s}
+.faq-item.open .faq-icon{background:#5f23a0}
+.faq-item.open .faq-icon svg{transform:rotate(0deg);fill:#fff}
+
+/* =================== МОБИЛЬНАЯ ВЕРСИЯ (макет 375 px, Figma 581:3172) =================== */
+#page.m .sec{width:375px}
+.m-burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4.5px;cursor:pointer}
+.m-burger i{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff}
+.m-dates{font-size:13.94px}
+.btn-glass.m-btn{border-radius:12.1px;font-size:24px;box-shadow:0 .5px 8.1px .5px #d06c157d}
+.btn-glass.m-btn:hover{transform:translateY(-2px) scale(1.02)}
+.m-plate{border-radius:12.7px;background:#fff9f073;-webkit-backdrop-filter:blur(4.3px);backdrop-filter:blur(4.3px)}
+.m-num{width:45px;font:700 32px/39px Montserrat;color:#5f23a0;text-align:center}
+.m-step-t{font:800 24px/24px Montserrat;color:#632b85}
+.m-step-s{font:600 14px/normal Montserrat;color:#632b85}
+.m-wf{width:162.11px;height:179.94px;border-radius:0 0 7.74px 7.74px;overflow:hidden}
+.m-wf img{max-width:none}
+.m-card-t{font:700 16px/15.48px Montserrat;color:#632b85}
+#page.m .footnote.m-foot{font-size:9px;opacity:.7}
+.m-set-plate{width:167px;height:98px;border-radius:10px;background:#fff9f073;-webkit-backdrop-filter:blur(4.3px);backdrop-filter:blur(4.3px)}
+.m-set-plate.m-set-on{background-image:linear-gradient(180deg,rgba(255,255,255,.29) 0%,rgba(255,255,255,.57) 50.5%,rgba(255,255,255,.34) 97.6%);background-color:#fff9f073}
+#gc-main{will-change:transform}
+#gc-main .gift-in img{position:absolute;max-width:none;display:block}
+/* победители */
+.m-phone{display:flex;flex-direction:column;gap:10px}
+.m-phone input{height:48px;padding:0 14px;border-radius:12px;background:#ffffff57;font:500 14px/1.2 Montserrat;color:#632b85}
+.m-phone input::placeholder{color:#632b85;opacity:1}
+.m-phone button{height:44px;border-radius:9.3px;background:#fff;font:700 16px/1 Montserrat;color:#632b85;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.m-phone button:active{transform:scale(.98)}
+.m-waves{display:flex;flex-wrap:wrap;gap:8px 7.67px}
+.m-waves .wave{width:72px;height:30px;border-width:1.1px;border-radius:15.55px;font-size:12.4px}
+.main-prize-row.m-mprow{border-width:.84px;border-radius:7px;font-size:15.9px}
+.winners-list.m-wlist{gap:0;padding:14px;border-radius:15.55px;overflow:hidden}
+.m-wlist .row{flex-direction:column;gap:4px;height:62px;font-size:12px;line-height:1.2;white-space:nowrap}
+.m-wlist .row b{font-size:14px}
+/* FAQ */
+.m-faq{display:flex;flex-direction:column;gap:12px}
+.m-faq .faq-item{padding:18px;border-radius:18px;align-items:flex-start}
+.m-faq .faq-fill{border-radius:18px;clip-path:inset(0 100% 0 0 round 18px)}
+.m-faq .faq-body{padding-top:0}
+.m-faq .faq-body .q{width:255px;font:700 16px/20px Montserrat;white-space:normal}
+.m-faq .ans p{width:247px;padding-top:4px;font:500 14px/1.2 Montserrat}
+.m-faq .faq-icon{width:36px;height:36px}
+.m-faq .faq-icon svg{width:36px;height:36px}
+.m-faq .faq-item.open .faq-fill{clip-path:inset(0 0 0 0 round 18px)}
+@media (hover:hover){.m-faq .faq-item:hover .faq-fill{clip-path:inset(0 0 0 0 round 18px)}}
+@media (hover:none){
+  .m-faq .faq-item:not(.open):hover .faq-fill{clip-path:inset(0 100% 0 0 round 18px)}
+  .m-faq .faq-item:not(.open):hover .q{color:#fff}
+  .m-faq .faq-item:not(.open):hover .ans{grid-template-rows:0fr}
+  .m-faq .faq-item:not(.open):hover .ans p{opacity:0;transform:translateY(10px)}
+  .m-faq .faq-item:not(.open):hover .faq-icon{background:#fff}
+  .m-faq .faq-item:not(.open):hover .faq-icon svg{transform:rotate(-90deg);fill:#ff8200}
+}
+/* футер */
+.rules-btn.m-rules{align-items:center;padding:0;border-radius:14px;font-size:21px;line-height:1.3;background-image:linear-gradient(174.7deg,rgba(255,190,107,.501) 14.36%,rgba(255,198,120,.396) 42.99%,rgba(255,212,124,.512) 86.98%)}
+.m-subs{font:500 16.5px/1 Montserrat;letter-spacing:-.33px}
+.m-soc{width:79px;height:53.9px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.m-soc:active{transform:scale(.95)}
+.store.m-store{position:absolute;width:166px;height:52px;border-radius:12.4px}
+.legal.m-legal{font-size:9px;letter-spacing:.18px}

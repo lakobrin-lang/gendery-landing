@@ -1,8 +1,17 @@
 (() => {
-  const W = 1920, H = 8272;
+  // Мобильная версия (макет 375 px) — для экранов уже 768 px, иначе десктоп (1920 px)
+  const mq = window.matchMedia('(max-width: 767px)');
+  const MOB = mq.matches;
+  const W = MOB ? 375 : 1920, H = MOB ? 5958 : 8272;
+  const A = MOB ? 0.45 : 1;          // амплитуда движений в px макета (мобильный макет в 5 раз меньше)
   const root = document.documentElement;
   const page = document.getElementById('page');
   const scaler = document.getElementById('scaler');
+  page.appendChild(document.getElementById(MOB ? 'tpl-m' : 'tpl-d').content.cloneNode(true));
+  page.classList.toggle('m', MOB);
+  page.style.width = W + 'px'; page.style.height = H + 'px';
+  // при переходе через границу (поворот планшета, изменение окна) — перезагрузить нужную версию
+  mq.addEventListener ? mq.addEventListener('change', () => location.reload()) : mq.addListener(() => location.reload());
   let s = 1;
 
   /* ---------- масштаб макета 1920 под окно ---------- */
@@ -27,6 +36,11 @@
   }));
   document.querySelectorAll('.wave').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.wave').forEach(x => x.classList.toggle('active', x === b));
+  }));
+  // FAQ на телефоне: вопрос раскрывается по нажатию, остальные закрываются
+  if (MOB) document.querySelectorAll('.faq-item').forEach(it => it.addEventListener('click', () => {
+    const open = !it.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(x => x.classList.toggle('open', x === it && open));
   }));
 
   /* ---------- Блок 5: карусель подарочных наборов ---------- */
@@ -63,8 +77,9 @@
   function swayOn(el) {
     const inn = el.firstElementChild;
     gsap.killTweensOf(inn);
-    gsap.to(inn, { keyframes: { x: [0, 12, 0, -12, 0], rotation: [0, 1.6, 0, -1.6, 0], easeEach: 'sine.inOut' }, duration: 5.2, ease: 'none', repeat: -1 });
-    gsap.to(inn, { y: -14, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    const k = MOB ? 0.4 : 1;
+    gsap.to(inn, { keyframes: { x: [0, 12 * k, 0, -12 * k, 0], rotation: [0, 1.6, 0, -1.6, 0], easeEach: 'sine.inOut' }, duration: 5.2, ease: 'none', repeat: -1 });
+    gsap.to(inn, { y: -14 * k, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
   function swayOff(el) {
     const inn = el.firstElementChild;
@@ -73,7 +88,7 @@
   }
   let gcBusy = false;
   function go(dir) {
-    if (gcBusy) return;
+    if (gcBusy || !gifts.length) return;
     const prev = gifts[cur];
     cur = (cur + dir + gifts.length) % gifts.length;
     if (!window.gsap || root.classList.contains('no-anim')) { placeGifts(); return; }
@@ -138,10 +153,10 @@
       onComplete() { el.style.webkitMaskImage = 'none'; el.style.maskImage = 'none'; }
     });
   }
-  const wipeDur = el => gsap.utils.clamp(0.35, 0.85, el.offsetWidth / 800);
+  const wipeDur = el => gsap.utils.clamp(0.35, 0.85, el.offsetWidth * (1920 / W) / 800 * (MOB ? 0.35 : 1));
 
   // Появление в духе референса Squarespace: прозрачность + подъём + расфокус
-  const SOFT_FROM = { opacity: 0, y: 28, filter: 'blur(10px)' };
+  const SOFT_FROM = { opacity: 0, y: 28 * (MOB ? 0.6 : 1), filter: MOB ? 'blur(6px)' : 'blur(10px)' };
   const SOFT_TO = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, ease: 'power3.out' };
 
   function headingTl(sec) {
@@ -165,17 +180,17 @@
       tl.fromTo(c, { opacity: 0, scale: 1.06, filter: 'blur(14px)' },
         { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out', clearProps: 'filter',
           onComplete() { c.forEach(el => el.classList.add('lit-able')); } }, t);
-      tl.fromTo(cc, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.04 }, t + 0.18);
+      tl.fromTo(cc, { opacity: 0, y: 20 * A }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.04 }, t + 0.18);
       if (rise) {
         const inner = [...f].map(el => el.firstElementChild);
         tl.fromTo(inner, { yPercent: 105 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t + 0.22);
       } else {
-        tl.fromTo(f, { opacity: 0, scale: 0.6, y: 60, rotation: -7 },
+        tl.fromTo(f, { opacity: 0, scale: 0.6, y: 60 * A, rotation: -7 },
           { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.75, ease: 'back.out(1.4)' }, t + 0.25);
       }
       // бирка «для …» прилетает к коробке и покачивается на шнурке
       const tg = sec.querySelectorAll(`[data-t="${i}"]`);
-      if (tg.length) tl.fromTo(tg, { opacity: 0, x: -90, rotation: -18 },
+      if (tg.length) tl.fromTo(tg, { opacity: 0, x: -90 * A, rotation: -18 },
         { opacity: 1, x: 0, rotation: 0, duration: 1.1, ease: 'elastic.out(1, 0.55)',
           onComplete() { gsap.to(tg, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }); } }, t + 0.5);
     }
@@ -189,19 +204,21 @@
 
   /* ---------- БЛОК 1: интро ---------- */
   // центр клубники (точка, откуда разлетаются сердечки)
-  const SX = 871.55 + 878.01 / 2, SY = 277.49 + 561.18 / 2;
+  const SX = MOB ? 11.6 + 356.4 / 2 : 871.55 + 878.01 / 2, SY = MOB ? 358.8 + 227.8 / 2 : 277.49 + 561.18 / 2;
+  // название акции: место и размер в макете
+  const HT = MOB ? { x: 25, y: 136, w: 326, h: 199, vh: 746 } : { x: 222.45, y: 288.43, w: 615.35, h: 375.7, vh: 1080 };
 
   function intro() {
     const ht = document.getElementById('ht');
     const lines = [...ht.querySelectorAll('.hl')];
     const white = document.querySelector('.intro-white');
-    const vh = Math.min(window.innerHeight / s, 1080);
-    const dx = 960 - (222.45 + 615.35 / 2);
-    const dy = vh / 2 - (288.43 + 375.7 / 2);
+    const vh = Math.min(window.innerHeight / s, HT.vh);
+    const dx = W / 2 - (HT.x + HT.w / 2);
+    const dy = vh / 2 - (HT.y + HT.h / 2);
 
     gsap.set(white, { opacity: 1 });
     gsap.set(ht, { x: dx, y: dy, scale: 1.12, '--tc': '#ff8500' });
-    gsap.set('#strawberry', { opacity: 0, scale: 0.82, x: 60, filter: 'blur(18px)' });
+    gsap.set('#strawberry', { opacity: 0, scale: 0.82, x: 60 * A, filter: MOB ? 'blur(10px)' : 'blur(18px)' });
     gsap.set('.hero-ui', SOFT_FROM);
     // элементы KV первого экрана появляются вместе с фоном
     const kvHero = gsap.utils.toArray('.kv[data-hero]').map(el => el.firstElementChild);
@@ -245,11 +262,13 @@
       const el = document.createElement('div');
       el.className = 'burst-heart';
       el.innerHTML = '<img src="assets/hearts.png" alt="">';
-      el.style.left = SX - 22 + 'px';
-      el.style.top = SY - 21 + 'px';
+      const hw = MOB ? 22 : 44, hh = MOB ? 21 : 42;
+      el.style.width = hw + 'px'; el.style.height = hh + 'px';
+      el.style.left = SX - hw / 2 + 'px';
+      el.style.top = SY - hh / 2 + 'px';
       box.appendChild(el);
       const a = (i / N) * Math.PI * 2 + gsap.utils.random(-0.25, 0.25);
-      const r = gsap.utils.random(300, 520);
+      const r = gsap.utils.random(300, 520) * (MOB ? 0.36 : 1);
       const sc = gsap.utils.random(0.45, 1.05);
       gsap.timeline({ onComplete: () => el.remove() })
         .fromTo(el, { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: gsap.utils.random(-30, 30) },
@@ -261,16 +280,16 @@
   }
 
   function levitate() {
-    gsap.to('#strawberry .levitate', { y: -16, rotation: 1.2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('#strawberry .levitate', { y: -16 * A, rotation: 1.2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.utils.toArray('.hero-heart').forEach((h, i) =>
-      gsap.to(h, { y: i % 2 ? -10 : -14, rotation: i % 2 ? 4 : -4, duration: 2.1 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.3 }));
+      gsap.to(h, { y: (i % 2 ? -10 : -14) * A, rotation: i % 2 ? 4 : -4, duration: 2.1 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.3 }));
   }
 
   /* ---------- БЛОКИ 2–8 ---------- */
   function sections() {
     // декоративные сердечки у заголовков: после появления слегка левитируют
     gsap.utils.toArray('.sec:not(#hero) .h-heart').forEach((h, i) =>
-      gsap.to(h, { y: i % 2 ? -8 : -12, duration: 2.2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 4) * 0.3 }));
+      gsap.to(h, { y: (i % 2 ? -8 : -12) * A, duration: 2.2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 4) * 0.3 }));
 
     // 2. Условия
     const s2 = document.getElementById('rules');
@@ -281,15 +300,15 @@
     const s3 = document.getElementById('main-prize');
     // плашка со свечением и композиция выезжают снизу вместе, привязаны к скроллу
     gsap.timeline({ scrollTrigger: { trigger: s3, start: 'top 92%', end: 'top 12%', scrub: 0.8 } })
-      .fromTo(['#prize-panel', '#prize-glows'], { opacity: 0, y: 160, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, ease: 'power2.out', duration: 0.6 }, 0)
-      .fromTo('#prize-wrap', { y: 260, scale: 0.88, rotation: 4, opacity: 0, filter: 'blur(14px)' },
+      .fromTo(['#prize-panel', '#prize-glows'], { opacity: 0, y: 160 * A, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, ease: 'power2.out', duration: 0.6 }, 0)
+      .fromTo('#prize-wrap', { y: 260 * A, scale: 0.88, rotation: 4, opacity: 0, filter: MOB ? 'blur(8px)' : 'blur(14px)' },
         { y: 0, scale: 1, rotation: 0, opacity: 1, filter: 'blur(0px)', ease: 'power2.out', duration: 0.75 }, 0.25);
     const t3 = gsap.timeline()
       .add(headingTl(s3))
       .fromTo(s3.querySelectorAll('.prize-txt'), SOFT_FROM, { ...SOFT_TO, stagger: 0.1 }, '-=0.2');
     playOnEnter(s3, t3, 'top 50%');
     // после появления композиция легко парит, как клубника на первом экране
-    gsap.to('#prize-comp', { y: -16, rotation: 1.2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('#prize-comp', { y: -16 * A, rotation: 1.2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     // сертификат парит отдельно, со сдвигом по фазе — даёт глубину
     
     // 4. Еженедельные призы
@@ -300,8 +319,19 @@
 
     // 5. Собери подарочный набор: наборы выплывают из расфокуса на свои места, центр начинает парить
     const s5 = document.getElementById('boxes');
+    if (MOB) {
+      // мобильная версия: большой набор выплывает и парит, под ним 4 карточки наборов
+      const big = document.getElementById('gc-main');
+      const t5m = gsap.timeline().add(headingTl(s5))
+        .fromTo('#gc-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, '-=0.4')
+        .fromTo(big, { y: 40, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out', clearProps: 'filter' }, '<0.1')
+        .add(cardsTl(s5, 4), '-=0.5')
+        .fromTo(s5.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6')
+        .add(() => swayOn(big), 1.2);
+      playOnEnter(s5, t5m);
+    }
     placeGifts();
-    const t5 = gsap.timeline().add(headingTl(s5))
+    const t5 = MOB ? gsap.timeline() : gsap.timeline().add(headingTl(s5))
       .fromTo('#gc-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, '-=0.4')
       .from(gifts, { y: '+=90', opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, '<0.1')
       .fromTo(s5.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6')
@@ -332,11 +362,11 @@
     // 6. Победители
     const s6 = document.getElementById('winners');
     const t6 = gsap.timeline()
-      .fromTo('#winners-bg', { opacity: 0, y: 100, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' })
+      .fromTo('#winners-bg', { opacity: 0, y: 100 * A, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' })
       .fromTo(s6.querySelectorAll('.prize-glow'), { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.2)
       .add(headingTl(s6), 0.4)
       .fromTo(s6.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.1 }, '-=0.3')
-      .fromTo(s6.querySelectorAll('.winners-list .row'), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, '-=0.6');
+      .fromTo(s6.querySelectorAll('.winners-list .row'), { opacity: 0, x: -24 * A }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, '-=0.6');
     playOnEnter(s6, t6);
 
     // 7. Вопросы и ответы
@@ -348,7 +378,7 @@
     // 8. Футер: плашка вместе с информацией выезжает снизу, жёлтый оттенок проявляется с задержкой
     const s8 = document.getElementById('footer');
     const t8 = gsap.timeline()
-      .fromTo('#footer-card', { y: 320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' })
+      .fromTo('#footer-card', { y: 320 * A, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' })
       .fromTo('#footer-glow', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' }, 0.75);
     playOnEnter(s8, t8, 'top 92%');
     // лёгкий свет по краю плашки при наведении (блоки 2, 4, 5)
@@ -372,7 +402,7 @@
           gsap.to(wkNow.img, { scale: 1, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
         }
         if (hov) {
-          gsap.to(hov.group, { y: -14, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(hov.group, { y: -14 * A, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
           gsap.to(hov.img, { scale: 1.05, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
         }
         wkNow = hov;
