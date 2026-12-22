@@ -32,10 +32,11 @@
   /* ---------- Блок 5: карусель подарочных наборов ---------- */
   // места из макета (центр места, масштаб, прозрачность, размытие, слой)
   const SLOT = {
-    L: { cx: 418, cy: 602.8, s: 0.6775, o: 0.7, b: 10, z: 1, glow: 0 },
-    C: { cx: 878.7, cy: 546.6, s: 1.5723, o: 1, b: 0, z: 4, glow: 1 },
-    R: { cx: 1490.9, cy: 602.6, s: 0.6775, o: 0.7, b: 10, z: 1, glow: 0 },
-    B: { cx: 878.7, cy: 600, s: 0.42, o: 0, b: 16, z: 0, glow: 0 }   // скрытое место позади центра
+    // Figma 482:5 / Component 3 (22.12): центр 1387×847 в масштабе 1, боковые — 891.65 px шириной
+    L: { cx: 563.6, cy: 601.2, s: 0.6444, o: 0.7, b: 10, z: 1, glow: 0 },
+    C: { cx: 902.8, cy: 522.3, s: 1, o: 1, b: 0, z: 4, glow: 1 },
+    R: { cx: 1363.8, cy: 596.2, s: 0.6444, o: 0.7, b: 10, z: 1, glow: 0 },
+    B: { cx: 902.8, cy: 580, s: 0.42, o: 0, b: 16, z: 0, glow: 0 }   // скрытое место позади центра
   };
   const ORDER = ['C', 'R', 'B', 'L'];
   const gifts = [...document.querySelectorAll('#gc .gift')];
@@ -290,8 +291,7 @@
     // после появления композиция легко парит, как клубника на первом экране
     gsap.to('#prize-comp', { y: -16, rotation: 1.2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     // сертификат парит отдельно, со сдвигом по фазе — даёт глубину
-    gsap.to('#prize-cert', { y: -12, rotation: -1.4, duration: 3.1, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.8 });
-
+    
     // 4. Еженедельные призы
     const s4 = document.getElementById('weekly');
     const t4 = gsap.timeline().add(headingTl(s4)).add(cardsTl(s4, 4, true), '-=0.3')
@@ -352,8 +352,32 @@
       .fromTo('#footer-glow', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' }, 0.75);
     playOnEnter(s8, t8, 'top 92%');
     // лёгкий свет по краю плашки при наведении (блоки 2, 4, 5)
-    const litPlates = [...document.querySelectorAll('#rules [data-c], #weekly [data-c], #boxes [data-c]')];
+    const litPlates = [...document.querySelectorAll('#rules [data-c], #boxes [data-c]')];
     let litNow = null;
+    // еженедельные призы: карточка целиком (плашка + фото + заголовок) приподнимается
+    const wk = document.getElementById('weekly');
+    const wkCards = wk ? [1, 2, 3, 4].map(i => ({
+      plate: wk.querySelector(`[data-c="${i}"]`),
+      group: [...wk.querySelectorAll(`[data-c="${i}"],[data-f="${i}"],[data-cc="${i}"]`)],
+      img: wk.querySelector(`[data-f="${i}"] > img`)
+    })).filter(c => c.plate) : [];
+    let wkNow = null;
+    window.addEventListener('mousemove', e => {
+      // зона наведения — исходное место карточки (с запасом снизу на подъём), чтобы не дрожало
+      const hov = wkCards.find(c => { const r = c.plate.getBoundingClientRect(), up = c === wkNow ? 14 * innerWidth / W : 0;
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom + up; }) || null;
+      if (hov !== wkNow) {
+        if (wkNow) {
+          gsap.to(wkNow.group, { y: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(wkNow.img, { scale: 1, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
+        }
+        if (hov) {
+          gsap.to(hov.group, { y: -14, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(hov.img, { scale: 1.05, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
+        }
+        wkNow = hov;
+      }
+    }, { passive: true });
     window.addEventListener('mousemove', e => {
       const hit = litPlates.find(p => { const r = p.getBoundingClientRect();
         return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }) || null;
