@@ -237,3 +237,5 @@ button.m-set-plate:active{transform:scale(.97)}
 #page.m #gc-main{z-index:3}
 .m-big{opacity:0}
 .m-big.on{opacity:1}
+/* фон первого экрана на телефоне: нижний край плавно растворяется, без светлой полоски у дат */
+.m-herobg{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent calc(100% - 2px));mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent calc(100% - 2px))}

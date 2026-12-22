@@ -203,7 +203,7 @@
       tl.fromTo(cc, { opacity: 0, y: 20 * A }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.04 }, t + 0.18);
       if (rise) {
         const inner = [...f].map(el => el.firstElementChild);
-        tl.fromTo(inner, { yPercent: 105 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t + 0.22);
+        tl.fromTo(inner, MOB ? { yPercent: 100, scale: 0.94 } : { yPercent: 105 }, MOB ? { yPercent: 0, scale: 1, duration: 0.7, ease: 'power2.out' } : { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t + (MOB ? 0.16 : 0.22));
       } else {
         tl.fromTo(f, { opacity: 0, scale: 0.6, y: 60 * A, rotation: -7 },
           { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.75, ease: 'back.out(1.4)' }, t + 0.25);
@@ -335,6 +335,7 @@
     const s4 = document.getElementById('weekly');
     const t4 = gsap.timeline().add(headingTl(s4)).add(cardsTl(s4, 4, true), '-=0.3')
       .fromTo(s4.querySelectorAll('.footnote'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6');
+    if (MOB) t4.timeScale(1.3);   // на телефоне призы вылетают чуть быстрее
     playOnEnter(s4, t4);
 
     // 5. Собери подарочный набор: наборы выплывают из расфокуса на свои места, центр начинает парить
@@ -348,6 +349,7 @@
         .add(cardsTl(s5, 4), '-=0.5')
         .fromTo(s5.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.08 }, '-=0.6')
         .add(() => swayOn(big), 1.2);
+      t5m.timeScale(1.35);         // на телефоне наборы появляются быстрее
       playOnEnter(s5, t5m);
     }
     placeGifts();
@@ -387,6 +389,7 @@
       .add(headingTl(s6), 0.4)
       .fromTo(s6.querySelectorAll('.reveal'), SOFT_FROM, { ...SOFT_TO, stagger: 0.1 }, '-=0.3')
       .fromTo(s6.querySelectorAll('.winners-list .row'), { opacity: 0, x: -24 * A }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, '-=0.6');
+    if (MOB) t6.timeScale(1.35);  // на телефоне «Победители» появляются быстрее
     playOnEnter(s6, t6);
 
     // 7. Вопросы и ответы
